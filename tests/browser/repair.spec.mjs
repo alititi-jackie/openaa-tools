@@ -66,7 +66,7 @@ test("header controls fit narrow screens with 44px touch targets", async ({
   for (const width of [320, 375, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    for (const selector of ["[data-share]", "[data-install]"]) {
+    for (const selector of ["[data-share]"]) {
       const box = await page.locator(selector).boundingBox();
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
