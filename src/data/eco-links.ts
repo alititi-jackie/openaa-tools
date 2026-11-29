@@ -1,5 +1,5 @@
 /* OpenAA 生态深链映射：按工具 id / 分类匹配一张场景卡片。
- * 约束：只允许 openaa.com、dmv.openaa.com、numbermobi.com，禁止 toolku.com。 */
+ * 约束：只允许 openaa.com、dmv.openaa.com、number.openaa.com，禁止 toolku.com。 */
 export interface EcoLink {
   url: string;
   label: string;
@@ -9,7 +9,7 @@ export interface EcoLink {
 
 const OPENAA = "https://openaa.com";
 const DMV = "https://dmv.openaa.com";
-const NUMBERMOBI = "https://numbermobi.com";
+const NUMBER = "https://number.openaa.com";
 
 const utm = (campaign: string) =>
   `?utm_source=tools.openaa.com&utm_medium=referral&utm_campaign=${campaign}`;
@@ -60,10 +60,10 @@ const RULES: Rule[] = [
   {
     ids: ["area-code"],
     link: {
-      url: NUMBERMOBI,
+      url: NUMBER,
       label: "看看手机靓号",
       title: "喜欢这个区号？",
-      description: "NumberMobi 有美国手机靓号，三连号、四连号随便挑。",
+      description: "OpenAA Number 有美国手机靓号，三连号、四连号随便挑。",
     },
   },
   {
