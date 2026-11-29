@@ -74,6 +74,30 @@ document
   .querySelectorAll("[data-share]")
   .forEach((b) => b.addEventListener("click", share));
 
+const sitesBtn = document.querySelector("[data-sites-btn]");
+const sitesMenu = document.getElementById("sitesMenu");
+if (sitesBtn && sitesMenu) {
+  const closeSites = () => {
+    sitesMenu.hidden = true;
+    sitesBtn.setAttribute("aria-expanded", "false");
+  };
+  sitesBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = sitesMenu.hidden;
+    sitesMenu.hidden = !open;
+    sitesBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if (!sitesMenu.hidden && !sitesMenu.contains(e.target as Node)) closeSites();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSites();
+  });
+  sitesMenu.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) closeSites();
+  });
+}
+
 setupInstall(notify);
 document
   .querySelectorAll<HTMLButtonElement>("[data-import-file]")

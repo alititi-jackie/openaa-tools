@@ -1,10 +1,10 @@
 ---
 const ECO_ROW = [
-  { label: "OpenAA · 主站", href: "https://openaa.com/" },
-  { label: "DMV题库", href: "https://dmv.openaa.com/" },
-  { label: "Tools工具", href: null },
-  { label: "EN英语", href: "https://en.openaa.com/" },
+  { label: "OpenAA", href: "https://openaa.com/" },
   { label: "Go导航", href: "https://go.openaa.com/" },
+  { label: "EN英语", href: "https://en.openaa.com/" },
+  { label: "DMV题库", href: "https://dmv.openaa.com/" },
+  { label: "Tools工具", href: "https://tools.openaa.com/", self: true },
   { label: "Number手机靓号", href: "https://number.openaa.com/" },
 ];
 ---
@@ -20,14 +20,14 @@ const ECO_ROW = [
   <nav aria-label="OpenAA 生态">
     {
       ECO_ROW.map((l) =>
-        l.href ? (
-          <a href={l.href} target="_blank" rel="noopener noreferrer">
+        l.self ? (
+          <a class="eco-self" href={l.href} aria-current="true">
             {l.label}
           </a>
         ) : (
-          <span class="eco-self" aria-current="true">
+          <a href={l.href} target="_blank" rel="noopener noreferrer">
             {l.label}
-          </span>
+          </a>
         ),
       )
     }
