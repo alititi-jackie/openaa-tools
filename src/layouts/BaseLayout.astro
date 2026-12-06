@@ -46,7 +46,7 @@ const schema = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="oa-layout">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -56,6 +56,10 @@ const schema = {
     <title>{`${title}｜${site.name}`}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#2563eb" />
+    <link rel="stylesheet" href="/openaa-ui/tokens.css" />
+    <link rel="stylesheet" href="/openaa-ui/layout.css" />
+    <link rel="stylesheet" href="/openaa-ui/header.css" />
+    <link rel="stylesheet" href="/openaa-ui/footer.css" />
     <link rel="canonical" href={url} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <meta property="og:type" content={ogType} />
@@ -76,7 +80,7 @@ const schema = {
       content={`${site.origin}/assets/openaa-logo.png`}
     />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href={manifest} />
     <script
       type="application/ld+json"
