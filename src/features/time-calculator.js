@@ -16,7 +16,25 @@ if(typeof document!=="undefined"&&document.querySelector("#tc-form")){
  const number=el=>{if(el.validity.badInput||!el.validity.valid)throw Error("请输入有效的非负数字");return Number(el.value||0);};
  const clock=id=>{const v=$(id).value;if(!v)throw Error("请选择时间");const [h,m]=v.split(":").map(Number);return h*60+m;};
  const add=()=>{const row=document.createElement("div");row.className="tc-row tc-add-row";row.innerHTML='<select aria-label="加减"><option value="1">＋</option><option value="-1">−</option></select><div class="field"><input type="number" min="0" step="any" inputmode="decimal" placeholder="小时" aria-label="小时"></div><div class="field"><input type="number" min="0" step="any" inputmode="decimal" placeholder="分钟" aria-label="分钟"></div><button type="button" aria-label="删除此组">×</button>';row.querySelector("button").onclick=()=>{if(rows.children.length>2){row.remove();refresh();}};rows.append(row);};
- const show=(main,detail="",valid=false)=>{$("tc-result").textContent=main;$("tc-detail").textContent=detail;const b=$("copy-result-btn");if(b)b.disabled=!valid;};
+ const copySummary=(main,detail)=>{
+ const title="时间计算器 · "+["时间换算","时间加减","时长计算","时间推算"][mode];
+ let lines=[];
+ if(mode===0){
+ const expr=$("tc-smart").value.trim(),unit=$("tc-unit");
+ const input=expr||(unit.value==="mix"?[0,1,2].map((i)=>number($("tc-m"+i))+" "+["小时","分钟","秒"][i]).join(" "):$("tc-value").value+" "+unit.selectedOptions[0].textContent);
+ lines=[input+" = "+main,detail];
+ }else if(mode===1){
+ lines=[...rows.children].map((row,i)=>{const [h,m]=row.querySelectorAll("input");return {i,h,m,op:row.querySelector("select").value};}).filter(({h,m})=>h.value!==""||m.value!=="").map(({i,h,m,op})=>(i?(op==="1"?"＋ ":"－ "):"　 ")+number(h)+" 小时 "+number(m)+" 分钟");
+ lines.push("────────────","＝ "+main,detail);
+ }else if(mode===2){
+ const start=clock("tc-start"),end=clock("tc-end"),next=$("tc-next").checked||end<start;
+ lines=["开始时间："+$("tc-start").value,"结束时间："+(next?"次日 ":"")+$("tc-end").value,"总时长："+format(elapsed(start,end,0,next)),"扣除休息："+number($("tc-rest"))+" 分钟","实际时长："+main,detail];
+ }else{
+ lines=["起始时间："+$("tc-clock").value,($("tc-dir").value==="1"?"＋ ":"－ ")+number($("tc-p0"))+" 小时 "+number($("tc-p1"))+" 分钟","结果："+detail+" "+main];
+ }
+ return [title,"",...lines].join("\n");
+ };
+ const show=(main,detail="",valid=false)=>{$("tc-result").textContent=main;$("tc-detail").textContent=detail;$("result").dataset.copyText=valid?copySummary(main,detail):"";const b=$("copy-result-btn");if(b)b.disabled=!valid;};
  function refresh(){try{let s;const unit=$("tc-unit").value;$("tc-mix").hidden=unit!=="mix";$("tc-value").hidden=unit==="mix";if(mode===0){const expr=$("tc-smart").value.trim();if(expr)s=smart(expr);else if(unit==="mix"){if(![0,1,2].some(i=>$("tc-m"+i).value))return show("请输入时间");s=[3600,60,1].reduce((a,f,i)=>a+f*number($("tc-m"+i)),0);}else{if(!$("tc-value").value)return show("请输入时间");s=number($("tc-value"))*Number(unit);}}
  else if(mode===1){if(!rows.querySelector("input:not([type=hidden])")||![...rows.querySelectorAll("input")].some(e=>e.value))return show("请输入时间");s=[...rows.children].reduce((a,r,i)=>{const [h,m]=r.querySelectorAll("input");return a+(i?Number(r.querySelector("select").value):1)*(number(h)*3600+number(m)*60);},0);rows.firstElementChild.querySelector("select").disabled=true;}
  else if(mode===2)s=elapsed(clock("tc-start"),clock("tc-end"),number($("tc-rest")),$("tc-next").checked);
