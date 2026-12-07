@@ -380,6 +380,23 @@
     "styles": []
   },
   {
+    "id": "time-calculator",
+    "name": "时间计算器",
+    "heading": "时间计算器",
+    "description": "免费在线时间计算器：小时分钟秒双向换算、时间加减、工时与时间差计算、跨午夜时长和时间推算，支持中英文智能输入。",
+    "icon": "🕒",
+    "category": "life",
+    "path": "/tools/time-calculator/",
+    "bodyClass": "",
+    "calculator": "",
+    "modules": [
+      "time-calculator"
+    ],
+    "styles": [
+      "time-calculator.css"
+    ]
+  },
+  {
     "id": "date-difference",
     "name": "日期差计算器",
     "heading": "日期差计算器",
