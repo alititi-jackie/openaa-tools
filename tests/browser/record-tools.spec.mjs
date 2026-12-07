@@ -74,9 +74,8 @@ test("expense copies the chosen month with categories and a clear confirmation",
   await expect(page.locator("#expenseCopySummaryBtn")).toHaveText(
     /2026年10月汇总/,
   );
-  const dialog = await clickAndHandleDialog(page, "#expenseCopySummaryBtn");
-  expect(dialog.type).toBe("alert");
-  expect(dialog.message).toContain("已复制");
+  await page.locator("#expenseCopySummaryBtn").click();
+  await expect(page.locator("#site-status")).toContainText("已复制");
   const copied = await page.evaluate(() => window.copiedSummary);
   expect(copied).toContain("2026年10月生活开支汇总");
   expect(copied).toContain("开支总金额：$25.00");
@@ -128,8 +127,8 @@ test("fx copy preserves the total summary and reports success", async ({
   await page.waitForLoadState("networkidle");
   await page.locator("[data-goto=export]").first().click();
   await expect(page.locator("#copySummaryBtn")).toHaveText(/全部汇总/);
-  const dialog = await clickAndHandleDialog(page, "#copySummaryBtn");
-  expect(dialog.type).toBe("alert");
+  await page.locator("#copySummaryBtn").click();
+  await expect(page.locator("#site-status")).toContainText("已复制");
   expect(await page.evaluate(() => window.copiedSummary)).toContain(
     "美金净金额：$50.00",
   );

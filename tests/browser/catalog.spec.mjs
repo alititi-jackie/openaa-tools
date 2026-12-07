@@ -75,7 +75,7 @@ test("search keeps matching groups and returns from a tool with state intact", a
     page.locator("[data-group=convert] [data-group-count]"),
   ).toHaveText("1 个工具");
   await page.locator('a[href="/tools/temperature/"]').click();
-  await page.locator("[data-go-back]").click();
+  await page.locator("[data-oa-go-back]").click();
   await expect(page).toHaveURL(/\/\?category=convert&q=/);
   await expect(page.locator("#tool-search")).toHaveValue("温度");
   await expect(page.locator("#tool-groups .tool-card:visible")).toHaveCount(1);

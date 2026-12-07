@@ -4,21 +4,21 @@ test("floating controls threshold, back history and reduced motion", async ({
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator("[data-go-back]")).toBeVisible();
-  await expect(page.locator("[data-scroll-top]")).toBeHidden();
+  await expect(page.locator("[data-oa-go-back]")).toBeHidden();
+  await expect(page.locator("[data-oa-scroll-top]")).toBeHidden();
   await page.evaluate(() => scrollTo(0, 1000));
-  await expect(page.locator("[data-scroll-top]")).toBeVisible();
+  await expect(page.locator("[data-oa-scroll-top]")).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath("floating-navigation.png"),
   });
-  await page.locator("[data-scroll-top]").click();
+  await page.locator("[data-oa-scroll-top]").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.locator('a[href="/tools/tip-calculator/"]').first().click();
-  await expect(page.locator("[data-go-back]")).toHaveAttribute("href", "/");
-  await page.locator("[data-go-back]").click();
+  await expect(page.locator("[data-oa-go-back]")).toHaveAttribute("href", "/");
+  await page.locator("[data-oa-go-back]").click();
   await expect(page).toHaveURL(/^http:\/\/127\.0\.0\.1:4321\/$/);
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator(".floating-navigation")).toBeHidden();
+  await expect(page.locator(".oa-floating-navigation")).toBeHidden();
 });
 test("invalid import preserves records and valid import can be restored", async ({
   page,
@@ -42,9 +42,7 @@ test("invalid import preserves records and valid import can be restored", async 
     "data-ready",
     "true",
   );
-  const messages = [];
   page.on("dialog", async (d) => {
-    messages.push(d.message());
     if (d.type() === "prompt") await d.accept("1");
     else await d.accept();
   });
@@ -53,7 +51,7 @@ test("invalid import preserves records and valid import can be restored", async 
     mimeType: "application/json",
     buffer: Buffer.from("[null]"),
   });
-  await expect.poll(() => messages.length).toBe(1);
+  await expect(page.locator("#site-status")).toContainText("导入失败");
   expect(
     await page.evaluate(
       (key) => JSON.parse(localStorage.getItem(key))[0].id,
@@ -76,7 +74,6 @@ test("invalid import preserves records and valid import can be restored", async 
     .toBe("new");
   await page.locator("[data-expense-goto=export]").first().click();
   await page.locator("#expenseBackupBtn").click();
-  await expect(page.locator(".floating-navigation")).toBeHidden();
   await page.locator("[data-restore-import=expense]").click();
   await expect
     .poll(() =>

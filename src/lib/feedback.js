@@ -51,7 +51,6 @@ export async function copyText(text) {
 
 export function showCopyResult(copied, text, label) {
   if (copied) {
-    showFeedback("已复制，可到微信粘贴发送");
     showFeedback(`${label}已复制。请打开微信聊天窗口，长按输入框粘贴发送。`);
     return;
   }
