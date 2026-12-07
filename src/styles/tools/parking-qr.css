@@ -59,8 +59,8 @@
 .parking-contact-heading { margin: 0 auto 24px; max-width: 440px; }
 .parking-contact-heading p { margin: 5px 0; font-size: 16px; line-height: 1.55; font-weight: 700; color: #0f172a; }
 .parking-contact-heading p + p { font-size: 14px; font-weight: 500; color: #475569; }
-body.parking-contact-mode .site-header,
-body.parking-contact-mode .site-footer,
+body.parking-contact-mode .oa-header,
+body.parking-contact-mode .oa-footer,
 body.parking-contact-mode .breadcrumbs,
 body.parking-contact-mode .related-tools,
 body.parking-contact-mode .eco-card,
