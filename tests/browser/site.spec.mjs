@@ -14,7 +14,7 @@ for (const tool of catalog) {
     await page.waitForLoadState("networkidle");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator("header.site-header")).toHaveCount(1);
+    await expect(page.locator("header.oa-header")).toHaveCount(1);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,
