@@ -1,5 +1,5 @@
 /* OpenAA 生态深链映射：按工具 id / 分类匹配一张场景卡片。
- * 约束：只允许 openaa.com、dmv.openaa.com、number.openaa.com，禁止 toolku.com。 */
+ * 约束：只允许 openaa.com、dmv.openaa.com、number.openaa.com、box.openaa.com，禁止 toolku.com。 */
 export interface EcoLink {
   url: string;
   label: string;
@@ -21,6 +21,15 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  ...[
+    ["image-compressor", "image-generic/compress/", "在线图片压缩"],
+    ["image-converter", "converters/convert-to-jpg/", "图片转 JPG"],
+    ["password-generator", "string/password-generator/", "随机密码生成"],
+    ["date-difference", "time/time-between-dates/", "日期间隔计算"],
+  ].map(([id, path, title]) => ({
+    ids: [id],
+    link: { url: "https://box.openaa.com/" + path, label: "打开 Box 工具", title, description: "OpenAA Box 百宝箱提供更多免费在线工具与格式转换功能。" },
+  })),
   {
     ids: ["mortgage", "rent-vs-buy"],
     link: {
@@ -144,9 +153,16 @@ export function guideEcoLink(slug: string): EcoLink {
   };
 }
 
-/* 首页生态入口卡片：5 个核心服务，campaign=homepage-eco */
+/* 首页生态入口卡片：核心服务，campaign=homepage-eco */
 export function homeEcoCards(): Array<EcoLink & { icon: string }> {
   const cards: Array<Omit<EcoLink, "url"> & { url: string; icon: string }> = [
+    {
+      url: "https://box.openaa.com/",
+      label: "Box 百宝箱",
+      title: "OpenAA Box 百宝箱",
+      description: "免费在线工具箱：图片、PDF、音视频、文本与格式转换。",
+      icon: "🧰",
+    },
     {
       url: `${OPENAA}/jobs`,
       label: "找工作",
