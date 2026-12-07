@@ -1,4 +1,5 @@
 import qrcode from "../lib/vendor/qrcode-generator.js";
+import { showFeedback } from "../lib/feedback.js";
 
 const root = document.querySelector("[data-parking-qr]");
 if (root && !root.dataset.initialized) {
@@ -320,7 +321,7 @@ if (root && !root.dataset.initialized) {
     if (!currentPayload) return;
     try {
       await navigator.clipboard.writeText(currentPayload);
-      alert(copy[language].copySuccess);
+      showFeedback(copy[language].copySuccess);
     } catch {
       window.prompt(copy[language].copyFallback, currentPayload);
     }

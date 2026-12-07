@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import { localDate, readRecords, writeRecords } from "../src/lib/records.js";
 let stored = '[{"id":"existing","amount":25}]';
 let message = "";
-globalThis.alert = (text) => (message = text);
+globalThis.document = {
+  getElementById: () => ({
+    set textContent(value) {
+      message = value;
+    },
+    classList: { add() {}, remove() {} },
+  }),
+};
 globalThis.localStorage = {
   getItem: () => stored,
   setItem: (_key, value) => {

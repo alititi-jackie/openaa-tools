@@ -538,7 +538,7 @@ function guarded(fn) {
     try {
       await fn(e);
     } catch (error) {
-      alert(error.message || "操作未完成，请重试。");
+      showFeedback(error.message || "操作未完成，请重试。");
     }
   };
 }

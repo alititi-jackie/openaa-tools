@@ -6,9 +6,9 @@ export function showFeedback(message) {
   const status = document.getElementById("site-status");
   if (!status) return;
   status.textContent = message;
-  status.classList.add("visible");
+  status.classList.add("oa-toast-show");
   clearTimeout(feedbackTimer);
-  feedbackTimer = setTimeout(() => status.classList.remove("visible"), 3500);
+  feedbackTimer = setTimeout(() => status.classList.remove("oa-toast-show"), 3500);
 }
 
 export async function copyText(text) {
@@ -52,7 +52,7 @@ export async function copyText(text) {
 export function showCopyResult(copied, text, label) {
   if (copied) {
     showFeedback("已复制，可到微信粘贴发送");
-    alert(`${label}已复制。请打开微信聊天窗口，长按输入框粘贴发送。`);
+    showFeedback(`${label}已复制。请打开微信聊天窗口，长按输入框粘贴发送。`);
     return;
   }
   showFeedback("自动复制失败，请手动复制");

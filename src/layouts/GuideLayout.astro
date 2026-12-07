@@ -139,8 +139,8 @@ const breadcrumb = {
       <a href={topGuideToolPath}>→ {topGuideToolName}</a><p>
         {topGuideDescription}
       </p>
-    </aside><nav class="guide-breadcrumb" aria-label={L.crumbLabel}>
-      <a href="/">{L.allTools}</a> / <a href={tool.path}>{toolName}</a> / {L.guideWord}
+    </aside><nav class="oa-crumbs" aria-label={L.crumbLabel}>
+      <a href="/">{L.allTools}</a><a href={tool.path}>{toolName}</a><span aria-current="page">{L.guideWord}</span>
     </nav><article class="guide-article">
       <h1>{guide.title}</h1><p class="guide-lead">{guide.intro}</p><p
         class="guide-note"
@@ -252,12 +252,7 @@ const breadcrumb = {
     margin: 8px 0 0;
     line-height: 1.6;
   }
-  .guide-breadcrumb {
-    font-size: 14px;
-    margin-bottom: 18px;
-    line-height: 1.7;
-  }
-  .guide-article {
+    .guide-article {
     background: white;
     border: 1px solid #e5e7eb;
     border-radius: 16px;

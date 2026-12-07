@@ -350,7 +350,7 @@ legend {
 .preview-list label {
   padding: 8px;
 }
-#site-status.visible {
+#site-status.oa-toast-show {
   position: fixed;
   z-index: 200;
   bottom: max(28px, env(safe-area-inset-bottom));
@@ -364,7 +364,7 @@ legend {
   color: white;
   box-shadow: 0 3px 15px #1a2c4930;
 }
-#site-status:not(.visible) {
+#site-status:not(.oa-toast-show) {
   display: none;
 }
 @media (max-width: 540px) {

@@ -428,7 +428,7 @@ import {
     try {
       const rows = await readBackupFile(file, "expense");
       if (!rows.length) {
-        alert("备份中没有可导入的开支记录。");
+        showFeedback("备份中没有可导入的开支记录。");
         return;
       }
       const current = load();
@@ -448,7 +448,7 @@ import {
       render();
       goto("home");
     } catch (e) {
-      alert(
+      showFeedback(
         "导入失败：" + (e instanceof Error ? e.message : "请检查备份文件。"),
       );
     }
@@ -478,11 +478,11 @@ import {
   $("expenseForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!$("expensePayment").value) {
-      alert("请选择支付方式。");
+      showFeedback("请选择支付方式。");
       return;
     }
     if (!$("expenseCategory").value) {
-      alert("请选择开支分类。");
+      showFeedback("请选择开支分类。");
       return;
     }
     if (validateAmount() && !confirm("金额看起来可能有误。\n\n是否仍然保存？"))
@@ -563,7 +563,7 @@ import {
       try {
         clearRecords(KEY);
       } catch {
-        alert("清空失败，请检查浏览器存储权限后重试。");
+        showFeedback("清空失败，请检查浏览器存储权限后重试。");
         return;
       }
       render();

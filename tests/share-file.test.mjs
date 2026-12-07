@@ -59,5 +59,5 @@ test("in-app WeChat browser receives the same clear download instructions", asyn
     state.download,
   );
   assert.deepEqual(state.downloads, ["record.backup"]);
-  assert.match(state.alerts[0], /Safari 或 Chrome/);
+  assert.match(state.message, /Safari 或 Chrome/);
 });
