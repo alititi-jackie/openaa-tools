@@ -3,7 +3,8 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync("src/data/tools.json", "utf8"));
 const order = ["usa", "life", "image", "dmv", "auto", "convert", "finance"];
-// 首页 DMV 分组首张为外链推荐卡（dmv.openaa.com 中文题库），不计入 tools.json
+// 首页 DMV 分组首张为外链推荐卡（dmv.openaa.com 中文题库）：它照常展示、
+// 可筛选，但不计入任何「个工具」数字（分组计数与总计数都只数本站工具）。
 const extraCards = { dmv: 1 };
 const extraTotal = Object.values(extraCards).reduce((a, b) => a + b, 0);
 test("homepage groups all tools in the requested order", async ({
@@ -21,13 +22,16 @@ test("homepage groups all tools in the requested order", async ({
       catalog.filter((tool) => tool.category === category).length +
       (extraCards[category] || 0),
   );
+  const textCounts = order.map(
+    (category) => catalog.filter((tool) => tool.category === category).length,
+  );
   for (let i = 0; i < order.length; i++) {
     await expect(
       page.locator(`[data-group=${order[i]}] .tool-card`),
     ).toHaveCount(counts[i]);
     await expect(
       page.locator(`[data-group=${order[i]}] [data-group-count]`),
-    ).toHaveText(counts[i] + " 个工具");
+    ).toHaveText(textCounts[i] + " 个工具");
   }
   await expect(page.locator("#tool-groups .tool-card")).toHaveCount(
     catalog.length + extraTotal,
