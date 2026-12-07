@@ -1,5 +1,9 @@
 const input = document.getElementById("tool-search");
 const cards = [...document.querySelectorAll("#tool-groups .tool-card")];
+// The DMV promo card (data-external) is a grid member and keeps its
+// filter/search behaviour, but it is not one of this site's tools, so it
+// stays out of every "个工具" count (same basis as tools.json).
+const toolTotal = cards.filter((card) => !card.dataset.external).length;
 const groups = [...document.querySelectorAll("[data-group]")];
 const filters = [...document.querySelectorAll("[data-filter]")];
 let category = "all";
@@ -13,23 +17,30 @@ function restore() {
 function render(update = true) {
   const q = input.value.trim().toLowerCase();
   let count = 0;
+  let visible = 0;
   cards.forEach((card) => {
     card.hidden = !(
       (category === "all" || category === card.dataset.category) &&
       (!q || card.dataset.search.includes(q))
     );
-    if (!card.hidden) count++;
+    if (!card.hidden) {
+      visible++;
+      if (!card.dataset.external) count++;
+    }
   });
   groups.forEach((group) => {
-    const visible = [...group.querySelectorAll(".tool-card")].filter(
-      (card) => !card.hidden,
+    const groupCards = [...group.querySelectorAll(".tool-card")];
+    const visibleCards = groupCards.filter((card) => !card.hidden).length;
+    const visibleTools = groupCards.filter(
+      (card) => !card.hidden && !card.dataset.external,
     ).length;
-    group.hidden = visible === 0;
-    group.querySelector("[data-group-count]").textContent = visible + " 个工具";
+    group.hidden = visibleCards === 0;
+    group.querySelector("[data-group-count]").textContent =
+      visibleTools + " 个工具";
   });
   document.getElementById("tool-count").textContent =
-    `显示 ${count} / ${cards.length} 个工具`;
-  document.getElementById("empty-state").hidden = count !== 0;
+    `显示 ${count} / ${toolTotal} 个工具`;
+  document.getElementById("empty-state").hidden = visible !== 0;
   filters.forEach((a) =>
     a.setAttribute("aria-current", String(a.dataset.filter === category)),
   );
