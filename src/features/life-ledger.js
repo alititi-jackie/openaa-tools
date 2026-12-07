@@ -110,7 +110,7 @@ function safetyNote(title, message) {
   return `<div class="expense-safety-note" role="note" aria-label="${title}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><div><strong>${title}</strong><p>${message}</p></div></div>`;
 }
 function modeSwitcher() {
-  return `<div class="ledger-mode-section"><p class="ledger-mode-title">选择适合你的账本模式</p><p class="ledger-mode-description">如果只需记录某一类账目，可以选择对应版本，界面更简洁。所有版本共用同一份数据，随时可以切换。</p><nav class="ledger-mode" aria-label="账本显示版本">${[
+  return `<div class="ledger-mode-section"><p class="ledger-mode-title">选择适合你的账本模式</p><p class="ledger-mode-description">如果只需记录某一类账目，可以选择对应版本，界面更简洁。免登录版的各种显示模式共用同一份本地数据，可随时切换。</p><nav class="ledger-mode" aria-label="账本显示版本">${[
     ["full", "完整账本"],
     ["expense", "开支版"],
     ["income", "收入版"],
@@ -121,7 +121,7 @@ function ledgerFaq() {
   return `<section class="ledger-faq" aria-labelledby="ledger-faq-title">
     <h2 id="ledger-faq-title">常见问题</h2>
     <h3>完整账本、开支版、收入版和汇款版有什么区别？</h3>
-    <p>四个版本使用同一份账目。完整账本可以切换开支、收入、汇款和汇总；开支版只显示开支功能；收入版只显示收入功能；汇款版只显示汇款功能。切换版本不会删除其他账目。</p>
+    <p>免登录版的四种显示模式使用同一份本地账目。完整账本可以切换开支、收入、汇款和汇总；开支版只显示开支功能；收入版只显示收入功能；汇款版只显示汇款功能。切换版本不会删除其他账目。</p>
     <h3>下次打开还会保留我选择的版本吗？</h3>
     <p>会。同一浏览器保留网站数据时，会记住上次选择。清除网站数据或换设备后会恢复默认的完整账本。</p>
     <h3>开支版可以导入含收入和汇款的完整备份吗？</h3>
@@ -143,7 +143,14 @@ function home() {
     view: "按月份、年度查看明细",
     export: "Excel 表格、备份和汇总",
   };
-  return `<h1>${names[kind]}账本</h1><div class="home-cards">${Object.entries(
+  return `<h1>${names[kind]}账本</h1>
+    <aside class="ledger-account">
+      <div><strong>当前使用免登录版</strong>
+        <p>账目仅保存在当前浏览器，不会自动同步到登录版。登录版支持跨设备查看账目。</p>
+      </div>
+      <a href="https://openaa.com/profile/ledger" target="_blank" rel="noopener noreferrer">进入登录版账本 <span aria-hidden="true">→</span></a>
+    </aside>
+    <div class="home-cards">${Object.entries(
     actions,
   )
     .map(
@@ -152,7 +159,7 @@ function home() {
     )
     .join(
       "",
-    )}</div>${button("install", "添加到手机主屏幕", `class="install-entry" ${isInstalled() ? "hidden" : ""}`)}<small class="install-tip">添加后，使用「生活账本」就更方便。</small>${currentMonthCard()}${safetyNote("数据安全说明", "OpenAA 重视用户隐私与数据安全。本工具不会上传、存储或同步任何记录到服务器，所有数据仅保存在您当前使用的浏览器中。清理缓存、清除网站数据、重装浏览器或更换设备前，请先下载 Excel 备份。Excel 用于查看、打印和恢复账目。")}<p class="storage-note">账目仅保存在当前浏览器。清除网站数据或换手机前，请先下载备份。 <a href="./guide/">使用说明</a></p>${modeSwitcher()}${ledgerFaq()}`;
+    )}</div>${button("install", "添加到手机主屏幕", `class="install-entry" ${isInstalled() ? "hidden" : ""}`)}<small class="install-tip">添加后，使用「生活账本」就更方便。</small>${currentMonthCard()}${safetyNote("数据安全说明", "OpenAA 重视用户隐私与数据安全。本工具不会上传、存储或同步任何记录到服务器，所有数据仅保存在您当前使用的浏览器中。免登录版与登录版的账目不会自动同步，请妥善备份本地账目。清理缓存、清除网站数据、重装浏览器或更换设备前，请先下载 Excel 备份。Excel 用于查看、打印和恢复账目。")}<p class="storage-note">账目仅保存在当前浏览器。清除网站数据或换手机前，请先下载备份。 <a href="./guide/">使用说明</a></p>${modeSwitcher()}${ledgerFaq()}`;
 }
 const input = (name, label, type, value, extra = "") =>
   `<label>${label}<input name="${name}" type="${type}" value="${escape(value)}" ${extra}></label>`;

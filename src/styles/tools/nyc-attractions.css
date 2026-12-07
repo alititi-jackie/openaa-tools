@@ -330,3 +330,19 @@
 .nyc-card-actions .nyc-other-stores { color: #2563eb; border-color: #bfdbfe; }
 .nyc-card-actions .nyc-official { color: #64748b; }
 .nyc-card-actions .nyc-btn:active { transform: translateY(1px); }
+
+@media (max-width: 760px) {
+  .nyc-related {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+    margin-block: 2px;
+  }
+  .nyc-related a {
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  .nyc-related span { display: none; }
+}
