@@ -1,4 +1,3 @@
-import { setupInstall } from "./install.js";
 import { setupCopyResult } from "./copy-result.js";
 import { setupEngage } from "./engage.js";
 import { showFeedback as notify } from "./feedback.js";
@@ -98,7 +97,7 @@ if (sitesBtn && sitesMenu) {
   });
 }
 
-setupInstall(notify);
+
 document
   .querySelectorAll<HTMLButtonElement>("[data-import-file]")
   .forEach((button) => {
