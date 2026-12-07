@@ -26,7 +26,9 @@ export function setupCopyResult() {
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 200);
-    const text = `${toolName}：${summary} ${location.href}`;
+    const custom = result.dataset.copyText;
+    const text = custom !== undefined ? `${custom}\n\n${location.href}` : `${toolName}：${summary} ${location.href}`;
+    if (custom === "") return;
     const done = (ok) => {
       btn.textContent = ok ? "已复制 ✓" : "复制失败";
       setTimeout(() => {
