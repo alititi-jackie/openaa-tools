@@ -198,11 +198,11 @@
   }
 }
 @media print {
-  .usa-tool-page > .site-header,
+  .usa-tool-page > .oa-header,
   .usa-tool-page .usa-breadcrumbs,
   .usa-tool-page .dmv-tool-nav-card,
   .usa-tool-page .usa-related,
-  .usa-tool-page > .site-footer {
+  .usa-tool-page > .oa-footer {
     display: none !important;
   }
   .usa-tool-page,
