@@ -37,8 +37,9 @@ const CROSS_LINKS: Record<string, string[]> = {
   "take-home-pay": ["us-tax-estimator", "salary-calculator", "hourly-to-salary", "sales-tax", "overtime-pay"],
   "tip-calculator": ["split-bill", "sales-tax", "discount", "expense-record"],
   // life
+  "time-calculator": ["date-difference", "countdown", "china-us-time", "hourly-to-salary", "overtime-pay", "salary-calculator"],
   age: ["date-difference", "china-us-time"],
-  "date-difference": ["age", "china-us-time"],
+  "date-difference": ["time-calculator", "age", "china-us-time"],
   discount: ["sales-tax", "tip-calculator", "split-bill", "currency"],
   kinship: ["age", "date-difference", "china-us-time"],
   "mattress-size": ["length", "area", "shoe-size"],
@@ -61,7 +62,7 @@ const CROSS_LINKS: Record<string, string[]> = {
   "bmi-calculator": ["age", "weight", "length"],
   "word-counter": ["chinese-converter", "gpa-calculator", "random-picker"],
   "chinese-converter": ["word-counter", "kinship", "lunar-calendar"],
-  countdown: ["date-difference", "us-holidays", "china-us-time", "gpa-calculator"],
+  countdown: ["time-calculator", "date-difference", "us-holidays", "china-us-time", "gpa-calculator"],
   "clothing-size": ["shoe-size", "mattress-size", "length"],
   // finance
   "us-tax-estimator": ["take-home-pay", "salary-calculator", "hourly-to-salary", "overtime-pay", "401k-calculator", "expense-record"],
