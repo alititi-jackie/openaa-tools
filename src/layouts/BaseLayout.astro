@@ -150,6 +150,9 @@ const schema = {
     </script>
     <a class="skip-link" href="#main">跳到内容</a>
     <Header />
+    <script is:inline>
+      (()=>{const header=document.querySelector('.oa-header');if(!header)return;const update=()=>document.documentElement.style.setProperty('--ledger-header-height',header.getBoundingClientRect().height+'px');update();if('ResizeObserver' in window)new ResizeObserver(update).observe(header);window.addEventListener('resize',update);})();
+    </script>
     <main id="main"><slot /></main>
     <Footer />
     <GlobalNavigationButtons />
