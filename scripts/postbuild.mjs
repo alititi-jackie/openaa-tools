@@ -53,6 +53,8 @@ for (const id of ["expense-record", "usd-rmb", "nyc-attractions", "life-ledger"]
       scope + "manifest.json",
       ...(id === "life-ledger" ? [scope + "guide/"] : []),
       "/assets/openaa-logo.png",
+      "/logo.webp",
+      ...Array.from(html.matchAll(/(?:src|href)="(\/openaa-ui\/[^"?#]+)"/g), m => m[1]),
       "/icons/icon-192.png",
       "/icons/icon-512.png",
       ...Array.from(
