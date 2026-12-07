@@ -59,7 +59,7 @@ test("ledger tabs share a favorite with the tool library home", async ({ page })
     window.scrollTo(0, ledger.getBoundingClientRect().top + window.scrollY + 350);
   });
   await expect.poll(() => page.evaluate(() => {
-    const bottom = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    const bottom = document.querySelector(".oa-header").getBoundingClientRect().bottom;
     const tabs = document.querySelector("#ledger .book").getBoundingClientRect();
     const trail = document.querySelector(".ledger-trail").getBoundingClientRect();
     return trail.bottom <= bottom && Math.abs(tabs.top - bottom) <= 1;
