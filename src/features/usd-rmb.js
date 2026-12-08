@@ -682,7 +682,7 @@ import {
     try {
       const incoming = await readBackupFile(file, "fx");
       if (!incoming.length) {
-        showFeedback("备份中没有可导入的换汇记录。");
+        showToast("备份中没有可导入的换汇记录。");
         return;
       }
       const current = load();
@@ -712,7 +712,7 @@ import {
       render();
       goto("home");
     } catch (err) {
-      showFeedback(
+      showToast(
         "导入失败：" +
           (err instanceof Error ? err.message : "请检查备份文件。"),
       );
@@ -764,7 +764,7 @@ import {
       cnyValue < 0 ||
       (usdValue === 0 && cnyValue !== 0)
     ) {
-      showFeedback("请输入有效金额和大于零的汇率，不能用零美金反算非零人民币。");
+      showToast("请输入有效金额和大于零的汇率，不能用零美金反算非零人民币。");
       return;
     }
     updateInputWarnings();
@@ -879,7 +879,7 @@ import {
       try {
         clearRecords(KEY);
       } catch {
-        showFeedback("清空失败，请检查浏览器存储权限后重试。");
+        showToast("清空失败，请检查浏览器存储权限后重试。");
         return;
       }
       render();
