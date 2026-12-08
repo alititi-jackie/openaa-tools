@@ -37,8 +37,8 @@
   transform: scale(0.96);
 }
 .dmv-tool-link.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #1a73e8;
+  border-color: #1a73e8;
   color: #fff;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
 }

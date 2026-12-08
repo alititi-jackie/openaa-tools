@@ -45,7 +45,7 @@
   font-size: 36px;
   line-height: 1;
   font-weight: 900;
-  color: #2563eb;
+  color: #1a73e8;
   letter-spacing: -1px;
 }
 .dmv-score small {
@@ -113,7 +113,7 @@
 }
 .dmv-credential-help strong {
   display: block;
-  color: #1d4ed8;
+  color: #1765cc;
   font-size: 14px;
   margin-bottom: 3px;
 }
@@ -159,7 +159,7 @@
   margin-top: 4px;
   width: 18px;
   height: 18px;
-  accent-color: #2563eb;
+  accent-color: #1a73e8;
   flex: 0 0 auto;
 }
 .dmv-doc-main {
@@ -188,7 +188,7 @@
 }
 .dmv-pill.points {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #1765cc;
 }
 .dmv-pill.res {
   background: #dcfce7;
@@ -213,7 +213,7 @@
   cursor: pointer;
 }
 .dmv-btn.primary {
-  background: #2563eb;
+  background: #1a73e8;
   color: #fff;
 }
 .dmv-btn.secondary {
@@ -256,7 +256,7 @@
   border-radius: 14px;
   background: #f8fafc;
   border: 1px solid #eef2f7;
-  color: #2563eb;
+  color: #1a73e8;
   font-weight: 800;
   font-size: 14px;
 }

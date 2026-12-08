@@ -110,7 +110,7 @@
 .nyc-tab.active {
   border-color: #3b82f6;
   background: #eff6ff;
-  color: #2563eb;
+  color: #1a73e8;
 }
 .nyc-related {
   display: flex;
@@ -122,7 +122,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 7px;
-  color: #2563eb;
+  color: #1a73e8;
   font-size: 13px;
   text-decoration: none;
 }
@@ -202,7 +202,7 @@
   border: 1px solid #bfdbfe;
   border-radius: 999px;
   background: #eff6ff;
-  color: #2563eb;
+  color: #1a73e8;
   padding: 0 10px;
   font-size: 12px;
   font-weight: 800;
@@ -307,7 +307,7 @@
   border: 1px solid #bfdbfe;
   border-radius: 10px;
   background: #eff6ff;
-  color: #1e40af;
+  color: #185abc;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -327,7 +327,7 @@
 
 /* Compact address cards: actions live together beneath the address. */
 .nyc-card-actions .nyc-copy { cursor: pointer; }
-.nyc-card-actions .nyc-other-stores { color: #2563eb; border-color: #bfdbfe; }
+.nyc-card-actions .nyc-other-stores { color: #1a73e8; border-color: #bfdbfe; }
 .nyc-card-actions .nyc-official { color: #64748b; }
 .nyc-card-actions .nyc-btn:active { transform: translateY(1px); }
 

@@ -1,2 +1,2 @@
-:root{--site-width:var(--oa-page,1040px);--text:#0f172a;--brand:#2563eb;--muted:#64748b;--ledger-header-height:57px}
+:root{--site-width:var(--oa-page,1040px);--text:#0f172a;--brand:#1a73e8;--muted:#64748b;--ledger-header-height:57px}
 #header-status:not(:empty){position:fixed;z-index:500;bottom:2rem;left:50%;transform:translateX(-50%);padding:.75rem 1rem;background:#172a46;color:white;border-radius:12px}

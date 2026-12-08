@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  --brand: #2563eb;
-  --brand-dark: #1d4ed8;
+  --brand: #1a73e8;
+  --brand-dark: #1765cc;
   --background: #e2e8f0;
   --surface: #fff;
   --site-width: 1040px;
@@ -440,7 +440,7 @@ img {
   border-radius: 999px;
   border: 1px solid #bfdbfe;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #1765cc;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
@@ -892,7 +892,7 @@ img {
   line-height: 1;
 }
 .site-header .brand .brand-name b em {
-  color: #2563eb;
+  color: #1a73e8;
   font-style: normal;
 }
 .site-header .brand .brand-dot {
@@ -943,7 +943,7 @@ img {
 }
 .site-header .header-actions .share-button:hover {
   border-color: #e5e7eb;
-  color: #2563eb;
+  color: #1a73e8;
 }
 .site-header .header-actions .share-button:active {
   background: transparent;

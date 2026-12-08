@@ -2,7 +2,7 @@
   display: block;
 }
 .fx-hero {
-  background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+  background: linear-gradient(135deg, #1a73e8 0%, #60a5fa 100%);
   color: #fff;
   border-radius: 20px;
   padding: 20px 16px;
@@ -84,9 +84,9 @@
   cursor: pointer;
 }
 .fx-primary-btn {
-  background: #2563eb;
+  background: #1a73e8;
   color: #fff;
-  border-color: #2563eb;
+  border-color: #1a73e8;
   box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
 }
 .fx-danger-btn {
@@ -150,7 +150,7 @@
 }
 .fx-field.is-calculated label::after {
   content: " · 自动计算";
-  color: #2563eb;
+  color: #1a73e8;
   font-size: 12px;
 }
 .fx-field.is-calculated .fx-input {
@@ -188,8 +188,8 @@
   font-weight: 700;
 }
 .fx-calc-target.active {
-  border-color: #2563eb;
-  color: #1d4ed8;
+  border-color: #1a73e8;
+  color: #1765cc;
   background: #dbeafe;
 }
 .fx-calculation-panel .fx-rounding-note {
@@ -207,7 +207,7 @@
 }
 .fx-result-box strong {
   display: block;
-  color: #1d4ed8;
+  color: #1765cc;
   font-size: 28px;
   margin-top: 4px;
 }
@@ -278,7 +278,7 @@
   line-height: 1.6;
 }
 .fx-record-money {
-  color: #2563eb;
+  color: #1a73e8;
   font-weight: 900;
   font-size: 18px;
 }
@@ -344,7 +344,7 @@
   background: #eff6ff;
 }
 .fx-action-btn.fx-action-primary strong {
-  color: #1d4ed8;
+  color: #1765cc;
 }
 .fx-sheet-backdrop {
   position: fixed;
@@ -399,9 +399,9 @@
   cursor: pointer;
 }
 .fx-sheet-grid .primary {
-  background: #2563eb;
+  background: #1a73e8;
   color: #fff;
-  border-color: #2563eb;
+  border-color: #1a73e8;
 }
 .fx-sheet-grid .cancel {
   color: #64748b;
@@ -453,7 +453,7 @@
   border-radius: 999px;
   border: 1px solid #bfdbfe;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #1765cc;
   font-size: 14px;
   font-weight: 900;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
@@ -492,7 +492,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .fx-type-btn.active[data-type-value="add"] {
-  background: #2563eb;
+  background: #1a73e8;
   color: #fff;
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
 }
@@ -511,7 +511,7 @@
   padding: 0 9px;
   border-radius: 999px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #1765cc;
   font-size: 12px;
   font-weight: 900;
   margin-left: 8px;
@@ -613,7 +613,7 @@
   place-items: center;
   flex: 0 0 auto;
   background: #fff;
-  color: #2563eb;
+  color: #1a73e8;
   border: 1px solid #dbeafe;
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.1),
