@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -22,12 +24,28 @@ jobs:
       - run: npm run validate
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Build the PR base for the render gate
+        if: github.event_name == 'pull_request'
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/tools-base" "origin/${{ github.base_ref }}"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/tools-base/node_modules"
+          (cd "$RUNNER_TEMP/tools-base" && npm run build)
+      - name: Render gate (screenshots vs the PR base)
+        if: github.event_name == 'pull_request'
+        run: node tools/pr-gate.mjs "$RUNNER_TEMP/tools-base/dist"
+      - name: Save gate screenshots
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-gate-screens
+          path: screens/
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: browser-test-results
           path: test-results/
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
