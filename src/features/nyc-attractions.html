@@ -13,13 +13,9 @@
           placeholder="搜索中文名称、景点、商场、品牌店或地址"
           type="search"
         />
-        <div
-          aria-label="地址分类"
-          class="nyc-tabs pin-first"
-          id="categoryTabs"
-          role="tablist"
-        >
-          <button class="nyc-tab active" data-category="all" type="button">
+        <nav class="oa-subnav" aria-label="地址分类">
+          <div class="oa-subnav-in" id="categoryTabs" role="tablist">
+          <button class="nyc-tab on" data-category="all" type="button">
             全部</button
           ><button class="nyc-tab" data-category="景点" type="button">
             景点</button
@@ -30,7 +26,8 @@
           ><button class="nyc-tab" data-category="实用" type="button">
             实用
           </button>
-        </div>
+          </div>
+        </nav>
         <nav aria-label="相关导航" class="nyc-related">
           <a href="https://openaa.com/profile/directory" rel="noopener noreferrer" target="_blank">
             <strong>我的地址电话本</strong><span>保存常用地址和电话</span>

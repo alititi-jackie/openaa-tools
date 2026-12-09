@@ -44,7 +44,7 @@ summary:focus-visible {
 #ledger .book {
   position: sticky;
   top: var(--ledger-header-height);
-  z-index: 10;
+  z-index: 95;
   background: white;
   display: flex;
   justify-content: center;

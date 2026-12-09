@@ -18,11 +18,11 @@
     },
     "usa/life-ledger/index.html": {
       "widths": "all",
-      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+      "reason": "导航统一批次：账本页补引 navigation.css 使一级导航正常显示（标签条吸顶盖住一级导航）；景点页标签条换 ui .oa-subnav（不吸顶）、搜索框不吸顶（Feng 2026-12-09）"
     },
     "usa/nyc-attractions/index.html": {
       "widths": "all",
-      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+      "reason": "导航统一批次：账本页补引 navigation.css 使一级导航正常显示（标签条吸顶盖住一级导航）；景点页标签条换 ui .oa-subnav（不吸顶）、搜索框不吸顶（Feng 2026-12-09）"
     },
     "about/index.html": {
       "widths": "all",

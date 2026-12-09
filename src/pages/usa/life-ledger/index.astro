@@ -22,6 +22,7 @@ import "../../../styles/tools/life-ledger.css";
 <link rel="stylesheet" href="/openaa-ui/tokens.css" />
 <link rel="stylesheet" href="/openaa-ui/layout.css" />
 <link rel="stylesheet" href="/openaa-ui/header.css" />
+<link rel="stylesheet" href="/openaa-ui/navigation.css" />
 </head><body><div id="navProgress" aria-hidden="true"><div id="navProgressBar"></div></div>
 <script is:inline>
 /* 顶部导航加载进度条（与 openaa.com 主站同款）：点击站内链接即出条，
@@ -67,7 +68,7 @@ import "../../../styles/tools/life-ledger.css";
     if (e.persisted) reset();
   });
 })();
-</script><Header />
+</script><Header navCurrent="life" />
 <script is:inline>
 (()=>{const header=document.querySelector('.oa-header');if(!header)return;const update=()=>document.documentElement.style.setProperty('--ledger-header-height',header.getBoundingClientRect().height+'px');update();if('ResizeObserver' in window)new ResizeObserver(update).observe(header);window.addEventListener('resize',update);const button=header.querySelector('[data-sites-btn]');const menu=header.querySelector('#sitesMenu');if(!button||!menu)return;const close=()=>{menu.hidden=true;button.setAttribute('aria-expanded','false')};button.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden;button.setAttribute('aria-expanded',String(!menu.hidden))});document.addEventListener('click',e=>{if(!menu.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 </script><div class="ledger-trail"><ToolBreadcrumbs tool={tool} /></div><main id="ledger" set:html={introduction}></main><div class="ledger-related"><RelatedGuides toolId="life-ledger" /></div>
