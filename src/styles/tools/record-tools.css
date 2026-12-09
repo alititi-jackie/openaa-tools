@@ -20,7 +20,7 @@
   border-radius: 999px;
   font-size: 14px;
 }
-:is(.expense-input, .fx-input, .expense-select) {
+:is(.expense-input, .fx-input) {
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;

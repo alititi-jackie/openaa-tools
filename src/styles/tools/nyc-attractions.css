@@ -38,12 +38,6 @@
   color: #64748b;
   font-size: 14px;
 }
-.nyc-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  margin: 12px 0;
-}
 .nyc-btn {
   min-height: 40px;
   border: 1px solid #dbe3ee;
@@ -186,15 +180,6 @@
   font-size: 11px;
   font-weight: 800;
 }
-.nyc-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.nyc-badges .nyc-category {
-  margin-top: 8px;
-}
 .nyc-card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -263,17 +248,6 @@
   color: #94a3b8;
   font-size: 12px;
   margin: 18px 0 0;
-}
-.install-help {
-  display: none;
-  margin: 10px 0;
-  padding: 11px 13px;
-  border: 1px solid #bfdbfe;
-  border-radius: 10px;
-  background: #eff6ff;
-  color: #185abc;
-  font-size: 13px;
-  line-height: 1.6;
 }
 @media (min-width: 760px) {
   .nyc-grid {
