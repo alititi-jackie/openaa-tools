@@ -97,8 +97,9 @@ test("search folds variant characters and sections results by category", async (
   await expect(ledger).toBeVisible();
   await expect(page.locator("#search-divider")).toBeHidden();
   // With 理财 selected, its matches come first and the usa match still
-  // shows below the divider.
-  await page.goto("/?category=finance&q=%E8%B4%A6%E6%9C%AC");
+  // shows below the divider. (Query is the single character 账: the
+  // three finance tools contain 账 but not the full word 账本.)
+  await page.goto("/?category=finance&q=%E8%B4%A6");
   await expect(page.locator("#tool-groups .tool-card:visible")).toHaveCount(4);
   await expect(page.locator("[data-group]").first()).toHaveAttribute(
     "data-group",
