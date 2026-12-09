@@ -56,6 +56,9 @@ const schema = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1a73e8" />
     <link rel="stylesheet" href="/openaa-ui/tokens.css" />
+    <link rel="stylesheet" href="/openaa-ui/themes/theme.css" />
+    <script is:inline src="/openaa-ui/config.js"></script>
+    <script is:inline src="/openaa-ui/themes/theme.js"></script>
     <link rel="stylesheet" href="/openaa-ui/layout.css" />
     <link rel="stylesheet" href="/openaa-ui/header.css" />
     <link rel="stylesheet" href="/openaa-ui/footer.css" />
@@ -75,7 +78,7 @@ const schema = {
       property="og:image"
       content={`${site.origin}/assets/openaa-logo.png`}
     />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title}｜${site.name}`} />
     <meta name="twitter:description" content={description} />
     <meta
@@ -95,6 +98,9 @@ const schema = {
     <script is:inline defer src="/openaa-ui/scripts/install.js"></script>
     <link rel="stylesheet" href="/openaa-ui/progress.css" />
     <script is:inline defer src="/openaa-ui/progress.js"></script>
+    <link rel="stylesheet" href="/openaa-ui/progress-reading.css" />
+    <script is:inline defer src="/openaa-ui/progress-reading.js"></script>
+    <script is:inline defer src="/openaa-ui/scripts/actions.js"></script>
     <link rel="stylesheet" href="/openaa-ui/floating-navigation.css" />
     <script is:inline defer src="/openaa-ui/floating-navigation.js"></script>
     <script is:inline defer src="/openaa-ui/toast.js"></script>

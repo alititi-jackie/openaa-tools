@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "format": "prettier --write src scripts tests docs *.json *.mjs",
     "validate": "npm run check && npm test && npm run build && python3 scripts/validate-site.py",
-    "prebuild": "node scripts/sync-openaa-ui.mjs"
+    "prebuild": "node scripts/sync-openaa-ui.mjs",
+    "gate": "node tools/pr-gate.mjs"
   },
   "repository": {
     "type": "git",

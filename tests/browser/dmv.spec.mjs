@@ -108,10 +108,10 @@ test("all forty articles have first tool CTA, visible FAQ, canonical and mobile 
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     ).toBe(true);
-    expect(
-      await page
-        .locator('script[type="application/ld+json"]')
-        .allTextContents(),
-    ).toHaveLength(3);
+    const ldJson = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(ldJson).toHaveLength(4);
+    expect(ldJson.some((t) => t.includes('"FAQPage"'))).toBe(true);
   }
 });
