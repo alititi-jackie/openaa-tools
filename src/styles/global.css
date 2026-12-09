@@ -337,6 +337,29 @@ img {
   font-size: 13px;
   margin: 18px 0;
 }
+.search-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.search-divider::before,
+.search-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--oa-border, #d5dce6);
+}
+.search-divider[hidden] {
+  display: none;
+}
+.tool-card mark.search-hit {
+  background: #fef08a;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
 .catalog {
   min-height: 60vh;
 }
