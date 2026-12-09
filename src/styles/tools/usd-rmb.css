@@ -195,22 +195,6 @@
 .fx-calculation-panel .fx-rounding-note {
   color: #92400e;
 }
-.fx-result-box {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 16px;
-  padding: 14px;
-}
-.fx-result-box span {
-  color: #64748b;
-  font-size: 13px;
-}
-.fx-result-box strong {
-  display: block;
-  color: #1765cc;
-  font-size: 28px;
-  margin-top: 4px;
-}
 .fx-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -308,43 +292,6 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
-}
-
-.fx-action-btn {
-  min-height: 72px;
-  border-radius: 18px;
-  border: 1px solid #e5e7eb;
-  background: #fff;
-  padding: 12px 16px;
-  text-align: left;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.fx-action-btn:active {
-  transform: scale(0.99);
-  background: #f8fafc;
-}
-.fx-action-btn strong {
-  font-size: 17px;
-  color: var(--brand);
-  font-weight: 900;
-}
-.fx-action-btn span {
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.35;
-}
-.fx-action-btn.fx-action-primary {
-  border-color: #bfdbfe;
-  background: #eff6ff;
-}
-.fx-action-btn.fx-action-primary strong {
-  color: #1765cc;
 }
 .fx-sheet-backdrop {
   position: fixed;

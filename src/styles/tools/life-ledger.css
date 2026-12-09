@@ -302,9 +302,7 @@ legend {
 }
 .record span {
   font-weight: 700;
-}
-.record p,
-.preview-list label {
+}.record p {
   overflow-wrap: anywhere;
 }
 .record footer {
@@ -342,13 +340,6 @@ legend {
 }
 .file {
   margin-top: 15px !important;
-}
-.preview-list {
-  max-height: 260px;
-  overflow: auto;
-}
-.preview-list label {
-  padding: 8px;
 }
 #site-status.oa-toast-show {
   position: fixed;

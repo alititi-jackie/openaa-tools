@@ -1,29 +1,6 @@
 .dmv-hero {
   background: linear-gradient(135deg, #eff6ff 0%, #ffffff 58%, #f8fafc 100%);
 }
-.dmv-badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0 4px;
-}
-.dmv-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 9px;
-  border-radius: 999px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-  font-size: 12px;
-  font-weight: 700;
-}
-.dmv-intro {
-  color: #475569;
-  font-size: 15px;
-  line-height: 1.75;
-}
 .dmv-result-card {
   position: sticky;
   top: 62px;
@@ -87,46 +64,6 @@
   line-height: 1.6;
   color: #475569;
 }
-.dmv-control-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-.dmv-select {
-  width: 100%;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  border-radius: 14px;
-  padding: 11px 12px;
-  font-size: 15px;
-  color: var(--brand);
-}
-.dmv-credential-help {
-  margin-top: 10px;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
-  border-radius: 14px;
-  padding: 11px 12px;
-  font-size: 13px;
-  line-height: 1.65;
-  color: #334155;
-}
-.dmv-credential-help strong {
-  display: block;
-  color: #1765cc;
-  font-size: 14px;
-  margin-bottom: 3px;
-}
-.dmv-credential-help .green {
-  display: inline-flex;
-  margin-top: 6px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #dcfce7;
-  color: #15803d;
-  font-weight: 800;
-  font-size: 12px;
-}
 .dmv-section {
   margin-top: 12px;
 }
@@ -135,12 +72,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-}
-.dmv-section-note {
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 10px;
 }
 .dmv-doc-list {
   display: grid;
@@ -194,10 +125,6 @@
   background: #dcfce7;
   color: #15803d;
 }
-.dmv-pill.nores {
-  background: #f4f4f5;
-  color: #71717a;
-}
 .dmv-actions {
   display: flex;
   gap: 8px;
@@ -234,16 +161,6 @@
   color: #334155;
   line-height: 1.5;
 }
-.dmv-warning {
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  color: #9a3412;
-  border-radius: 14px;
-  padding: 11px;
-  font-size: 13px;
-  line-height: 1.65;
-  margin-top: 10px;
-}
 .dmv-link-list {
   display: grid;
   gap: 8px;
@@ -259,9 +176,4 @@
   color: #1a73e8;
   font-weight: 800;
   font-size: 14px;
-}
-@media (min-width: 480px) {
-  .dmv-control-row {
-    grid-template-columns: 1fr 1fr;
-  }
 }
