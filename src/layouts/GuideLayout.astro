@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { guides, type Guide } from "../data/guides";
-import { tools } from "../data/tools";
+import { tools, categories } from "../data/tools";
 interface Props {
   guide: Guide;
 }
@@ -31,13 +31,9 @@ const topGuideDescription = tool.id === "expense-record"
     : isLedgerGuide
       ? "先用生活收支账本记录开支、收入和汇款，再查看下面的记账方法与实例。"
       : L.aside;
-const noteText =
-  isLedgerGuide ? `资料整理：${guide.reviewed} · OpenAA 中文整理` :
-  lang === "zh"
-    ? `官方规则核对：${guide.reviewed} · OpenAA 中文整理`
-    : lang === "en"
-      ? `Checked against official sources: ${guide.reviewed} · Compiled by OpenAA`
-      : `Verificado con fuentes oficiales: ${guide.reviewed} · Recopilado por OpenAA`;
+const dateL = { zh: { pub: "发布", upd: "更新" }, en: { pub: "Published", upd: "Updated" }, es: { pub: "Publicado", upd: "Actualizado" } }[lang];
+const catName = categories.find((c) => c.id === tool.category)?.name;
+const metaText = `${lang === "zh" ? (catName ?? toolName) : toolName} · ${dateL.pub} ${guide.publishedAt ?? guide.reviewed} · ${dateL.upd} ${guide.reviewed}`;
 const same = guides.filter(
   (g) => g.slug !== guide.slug && g.toolIds.includes(tool.id),
 );
@@ -64,6 +60,8 @@ const articleSchema = {
   description: guide.description,
   inLanguage: htmlLang,
   mainEntityOfPage: `https://tools.openaa.com${path}`,
+  datePublished: guide.publishedAt ?? guide.reviewed,
+  dateModified: guide.reviewed,
   author: { "@type": "Organization", name: "OpenAA" },
   publisher: {
     "@type": "Organization",
@@ -91,6 +89,11 @@ const ecoFinal =
             ? "OpenAA.com is a community platform for life in the US — jobs, housing, a marketplace and local services."
             : "OpenAA.com es una comunidad en línea sobre la vida en EE. UU.: empleo, vivienda, compraventa y servicios locales.",
       };
+const faqSchema = guide.faq.length ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: guide.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+} : null;
 const breadcrumb = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -132,7 +135,10 @@ const breadcrumb = {
     /><script
       type="application/ld+json"
       set:html={JSON.stringify(breadcrumb).replace(/</g, "\\u003c")}
-    /></Fragment
+    />{faqSchema && (<script
+      type="application/ld+json"
+      set:html={JSON.stringify(faqSchema).replace(/</g, "\\u003c")}
+    />)}</Fragment
   >
   <div class="guide-shell">
     <aside class="guide-tool">
@@ -142,11 +148,11 @@ const breadcrumb = {
     </aside><nav class="oa-crumbs" aria-label={L.crumbLabel}>
       <a href="/">{L.allTools}</a><a href={tool.path}>{toolName}</a><span aria-current="page">{L.guideWord}</span>
     </nav><article class="guide-article">
-      <h1>{guide.title}</h1><p class="guide-lead">{guide.intro}</p><p
-        class="guide-note"
+      <h1>{guide.title}</h1><p class="oa-lead">{guide.intro}</p><p
+        class="oa-article-meta"
       >
-        {noteText}
-      </p><div class="guide-content">
+        {metaText}
+      </p><div class="oa-content">
         {
           guide.sections.map((s) => (
             <section>
@@ -156,15 +162,10 @@ const breadcrumb = {
               </>
             </section>
           ))
-        }<section>
+        }<section class="oa-faq">
           <h2>{L.faq}</h2>{
             guide.faq.map((f) => (
-              <>
-                <>
-                  <h3>{f.question}</h3>
-                  <p>{f.answer}</p>
-                </>
-              </>
+              <details><summary>{f.question}</summary><p>{f.answer}</p></details>
             ))
           }
         </section><section>
@@ -182,8 +183,8 @@ const breadcrumb = {
                 ))
             }
           </ul>
-        </section><section>
-          <h2>{L.sourcesTitle}</h2><p>{guide.scope}</p><ul>
+        </section><section class="oa-sources">
+          <p><strong>{L.sourcesTitle}</strong></p><p>{guide.scope}</p><ul>
             {
               sources.map((s) => (
                 <li>
@@ -254,39 +255,23 @@ const breadcrumb = {
   }
     .guide-article {
     background: white;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--oa-border);
     border-radius: 16px;
     padding: clamp(18px, 4vw, 36px);
   }
   h1 {
-    font-size: clamp(25px, 5vw, 36px);
+    font-size: 28px;
     line-height: 1.35;
     margin: 0 0 16px;
   }
-  h2 {
-    font-size: 22px;
-    margin-top: 30px;
-  }
-  h3 {
-    font-size: 18px;
-  }
-  .guide-content p,
-  .guide-lead {
-    line-height: 1.9;
-    color: #334155;
-  }
-  .guide-content li {
-    line-height: 1.9;
-    margin-bottom: 8px;
-  }
-  .guide-note {
-    font-size: 14px;
-    color: #64748b;
+  .guide-related h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
   }
   .guide-related a {
     display: block;
     padding: 14px 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--oa-border);
     line-height: 1.7;
   }
   a {

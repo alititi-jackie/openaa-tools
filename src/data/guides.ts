@@ -1,4 +1,5 @@
 import data from "./seo-guides.json";
+import guideDates from "./guide-dates.json";
 const toolGuidesModules = import.meta.glob("./tool-guides/*.json", {
   eager: true,
   import: "default",
@@ -13,6 +14,7 @@ export type Guide = {
   sections: { heading: string; html: string }[];
   faq: { question: string; answer: string }[];
   reviewed: string;
+  publishedAt?: string;
   lang?: "en" | "es";
   path?: string;
   scope?: string;
@@ -50,6 +52,7 @@ const dmvSources = [
 ];
 export const dmvGuides: Guide[] = data.map((g) => ({
   ...g,
+  publishedAt: (guideDates as Record<string, string>)[`/usa/dmv/${g.slug}/`] ?? g.reviewed,
   path: `/usa/dmv/${g.slug}/`,
   sources: dmvSources,
   scope:
@@ -57,6 +60,7 @@ export const dmvGuides: Guide[] = data.map((g) => ({
 }));
 export const toolGuides: Guide[] = toolGuidesData.map((g) => ({
   ...g,
+  publishedAt: (guideDates as Record<string, string>)[`/tools/${g.toolIds[0]}/${g.slug}/`] ?? g.reviewed,
   path: `/tools/${g.toolIds[0]}/${g.slug}/`,
   sources: g.sources ?? [],
   scope:
