@@ -64,6 +64,9 @@ const ecoCards = homeEcoCards();
       共 {tools.length} 个工具
     </p>
     <div id="tool-groups">
+      <div id="search-divider" class="search-divider" hidden>
+        <span>其它分类的结果</span>
+      </div>
       {
         categories.map((c) => {
           const items = tools.filter((t) => t.category === c.id);
