@@ -1,5 +1,11 @@
 ---
 import sites from "../../config/openaa-sites.json";
+import { categories } from "../../data/tools";
+
+interface Props {
+  navCurrent?: string;
+}
+const { navCurrent } = Astro.props;
 ---
 
 <header class="oa-header">
@@ -73,3 +79,26 @@ import sites from "../../config/openaa-sites.json";
     </div>
   </div>
 </header>
+<nav class="oa-sitenav" aria-label="工具分类">
+  <div class="oa-sitenav-in">
+    <a
+      href="/"
+      data-filter="all"
+      class={navCurrent === "all" ? "on" : undefined}
+      aria-current={navCurrent === "all" ? "page" : undefined}>全部</a
+    >
+    {
+      categories.map((c) => (
+        <a
+          href={`/?category=${c.id}`}
+          data-filter={c.id}
+          class={navCurrent === c.id ? "on" : undefined}
+          aria-current={navCurrent === c.id ? "page" : undefined}
+        >
+          {c.name}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+

@@ -1,1 +1,36 @@
-{"pages":{}}
+{
+  "pages": {
+    "index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "tools/temperature/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "tools/401k-calculator/401k-shi-shenme-xinshou-rumen/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "usa/dmv/ny-dmv-6-points/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "usa/life-ledger/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "usa/nyc-attractions/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "about/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    },
+    "privacy/index.html": {
+      "widths": "all",
+      "reason": "工具分类导航上移：页首下新增 .oa-sitenav 分类别（与 EN/Go 同款），首页中部 chips 条撤除（Feng 2026-12-09 批准）"
+    }
+  }
+}
