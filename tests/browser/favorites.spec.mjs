@@ -71,6 +71,10 @@ test("ledger tabs share a favorite with the tool library home", async ({ page })
   }
   await page.reload();
   await expect(star).toHaveText("★");
+  // The trail link sits at the very top of the page; after a reload the
+  // browser may restore the deep scroll position, where the sticky header
+  // and sitenav cover it. Go back to the top before clicking it.
+  await page.evaluate(() => window.scrollTo(0, 0));
   const home = page.getByRole("link", { name: "全部工具", exact: true });
   await home.click();
   const favorite = page.locator(`#engage-fav-grid a[href="${path}"]`);
