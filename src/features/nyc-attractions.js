@@ -561,7 +561,7 @@ categoryTabs.addEventListener("click", (e) => {
   activeCategory = b.dataset.category;
   categoryTabs
     .querySelectorAll(".nyc-tab")
-    .forEach((x) => x.classList.toggle("active", x === b));
+    .forEach((x) => x.classList.toggle("on", x === b));
   render();
 });
 list.addEventListener("click", async (e) => {

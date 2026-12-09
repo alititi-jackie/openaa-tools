@@ -77,41 +77,6 @@
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
-.nyc-tabs {
-  position: sticky;
-  top: 57px;
-  z-index: 90;
-  display: flex;
-  gap: 8px;
-  margin: 10px 0 2px;
-  overflow-x: auto;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(219, 227, 238, 0.9);
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  scrollbar-width: none;
-}
-.nyc-tabs::-webkit-scrollbar {
-  display: none;
-}
-.nyc-tab {
-  flex: 0 0 auto;
-  min-height: 36px;
-  border: 1px solid #dbe3ee;
-  border-radius: 999px;
-  background: #fff;
-  color: #475569;
-  padding: 0 14px;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.nyc-tab.active {
-  border-color: #3b82f6;
-  background: #eff6ff;
-  color: #1a73e8;
-}
 .nyc-related {
   display: flex;
   flex-wrap: wrap;
@@ -250,8 +215,7 @@
   border-color: #3b82f6;
 }
 .nyc-btn:focus-visible,
-.nyc-copy:focus-visible,
-.nyc-tab:focus-visible {
+.nyc-copy:focus-visible {
   outline: 3px solid rgba(59, 130, 246, 0.28);
   outline-offset: 2px;
 }

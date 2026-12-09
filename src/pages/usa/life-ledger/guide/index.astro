@@ -21,6 +21,7 @@ import "../../../../styles/tools/life-ledger-guide.css";
 <link rel="stylesheet" href="/openaa-ui/tokens.css" />
 <link rel="stylesheet" href="/openaa-ui/layout.css" />
 <link rel="stylesheet" href="/openaa-ui/header.css" />
+<link rel="stylesheet" href="/openaa-ui/navigation.css" />
 </head>
 <body>
   <div id="navProgress" aria-hidden="true"><div id="navProgressBar"></div></div>
@@ -69,7 +70,7 @@ import "../../../../styles/tools/life-ledger-guide.css";
       });
     })();
   </script>
-  <Header />
+  <Header navCurrent="life" />
 <script is:inline>
 (()=>{const header=document.querySelector('.oa-header');if(!header)return;const update=()=>document.documentElement.style.setProperty('--ledger-header-height',header.getBoundingClientRect().height+'px');update();if('ResizeObserver' in window)new ResizeObserver(update).observe(header);window.addEventListener('resize',update);const button=header.querySelector('[data-sites-btn]');const menu=header.querySelector('#sitesMenu');if(!button||!menu)return;const close=()=>{menu.hidden=true;button.setAttribute('aria-expanded','false')};button.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden;button.setAttribute('aria-expanded',String(!menu.hidden))});document.addEventListener('click',e=>{if(!menu.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 </script>
