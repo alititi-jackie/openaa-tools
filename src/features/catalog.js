@@ -41,9 +41,12 @@ function render(update = true) {
   document.getElementById("tool-count").textContent =
     `显示 ${count} / ${toolTotal} 个工具`;
   document.getElementById("empty-state").hidden = visible !== 0;
-  filters.forEach((a) =>
-    a.setAttribute("aria-current", String(a.dataset.filter === category)),
-  );
+  filters.forEach((a) => {
+    const active = a.dataset.filter === category;
+    a.classList.toggle("on", active);
+    if (active) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
   if (update) {
     const p = new URLSearchParams();
     if (q) p.set("q", input.value.trim());

@@ -10,7 +10,7 @@ const ecoCards = homeEcoCards();
   title="美国华人工具大全"
   description="美国华人工具站——OpenAA 工具库：免费中文在线工具，包含美国生活、日常生活、图片压缩、图片格式转换、图片转文字 OCR、DMV 与证件、汽车出行、单位换算、工资与理财工具，支持搜索，无需注册。"
   modules={["catalog"]}
->
+ navCurrent="all">
   <div class="container catalog">
     <div class="page-heading">
       <h1>OpenAA 工具库</h1>
@@ -60,16 +60,6 @@ const ecoCards = homeEcoCards();
       />
       <button type="button" id="clear-search">清除</button>
     </div>
-    <nav class="oa-chips oa-chips-bar oa-chips-pin" aria-label="工具分类">
-      <a href="/" data-filter="all" aria-current="true">全部</a>
-      {
-        categories.map((c) => (
-          <a href={`/?category=${c.id}`} data-filter={c.id}>
-            {c.icon} {c.name}
-          </a>
-        ))
-      }
-    </nav>
     <p id="tool-count" class="catalog-count" role="status">
       共 {tools.length} 个工具
     </p>

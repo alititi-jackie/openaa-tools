@@ -2,6 +2,7 @@
 import Header from "../components/site/Header.astro";
 import Footer from "../components/site/Footer.astro";
 import { site } from "../config/site";
+import { tools } from "../data/tools";
 import "../styles/global.css";
 interface Props {
   title: string;
@@ -13,6 +14,7 @@ interface Props {
   calculator?: string;
   modules?: string[];
   noindex?: boolean;
+  navCurrent?: string;
   manifest?: string;
   lang?: string;
 }
@@ -28,6 +30,7 @@ const {
   noindex = false,
   manifest = "/site.webmanifest",
   lang = "zh-CN",
+  navCurrent: navCurrentProp,
 } = Astro.props;
 const url = new URL(canonical, site.origin).href;
 const schema = {
@@ -112,7 +115,7 @@ const schema = {
     data-modules={modules.join(",")}
   >
     <a class="skip-link" href="#main">跳到内容</a>
-    <Header />
+    <Header navCurrent={navCurrentProp ?? (toolId ? tools.find((t) => t.id === toolId)?.category : undefined)} />
     <script is:inline>
       (()=>{const header=document.querySelector('.oa-header');if(!header)return;const update=()=>document.documentElement.style.setProperty('--ledger-header-height',header.getBoundingClientRect().height+'px');update();if('ResizeObserver' in window)new ResizeObserver(update).observe(header);window.addEventListener('resize',update);})();
     </script>
