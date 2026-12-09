@@ -75,7 +75,10 @@ test("ledger tabs share a favorite with the tool library home", async ({ page })
   // browser may restore the deep scroll position, where the sticky header
   // and sitenav cover it. Go back to the top before clicking it.
   await page.evaluate(() => window.scrollTo(0, 0));
-  const home = page.getByRole("link", { name: "全部工具", exact: true });
+  // The breadcrumb separator (".oa-crumbs a::after") becomes part of the
+  // link's accessible name, so an exact-name role query cannot match it;
+  // select the trail's home link by its href instead.
+  const home = page.locator('.ledger-trail a[href="/"]');
   await home.click();
   const favorite = page.locator(`#engage-fav-grid a[href="${path}"]`);
   await favorite.locator("h3").click();
