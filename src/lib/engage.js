@@ -113,6 +113,7 @@ function addCardStar(card) {
   card.appendChild(btn);
 }
 function cardLinkToId(card) {
+  if (card.dataset.toolId && toolIndex().some(t => t.id === card.dataset.toolId)) return card.dataset.toolId;
   const href = card.getAttribute("href") || "";
   return toolIndex().find((tool) => tool.path === href)?.id || null;
 }
@@ -254,6 +255,13 @@ export function setupEngage(notify = () => {}) {
     renderHomeSections();
     document.getElementById("tool-search")?.focus({ preventScroll: true });
     notify("已清空最近使用");
+  });
+  if (!toolId) document.addEventListener("click", e => {
+    const card = e.target.closest?.("a.tool-card");
+    if (!card || e.defaultPrevented || e.target.closest?.(".fav-star-btn")) return;
+    const id = cardLinkToId(card);
+    if (!id || !["nyc-attractions", "brand-stores"].includes(id)) return;
+    writeList(RECENT_KEY, [id, ...readList(RECENT_KEY).filter(x => x !== id)].slice(0, MAX_RECENT));
   });
   renderHomeSections();
   document.addEventListener("openaa-fav-change", renderHomeSections);
