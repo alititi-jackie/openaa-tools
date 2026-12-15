@@ -24,3 +24,19 @@ test("NYC address page keeps cards compact, promotes only representative brand s
   await expect(page.locator("#placeList .nyc-card")).toHaveCount(1);
   await expect(page.getByText("法拉盛缅街地铁站 Flushing–Main Street")).toBeVisible();
 });
+
+
+test("Tools home keeps Nav entries and their saved IDs", async ({page}) => {
+  await page.goto("/");
+  const cards = page.locator("#tool-groups a.tool-card");
+  for (const [id, brand] of [["nyc-attractions",false],["brand-stores",true]]) {
+    const card = page.locator("#tool-groups a.tool-card[data-tool-id='"+id+"']");
+    const target = new URL(await card.getAttribute("href"));
+    expect(target.origin).toBe("https://nav.openaa.com");
+    expect(target.pathname).toBe("/category/nyc-address/");
+    expect(target.searchParams.get("region")).toBe("纽约州");
+    expect(target.searchParams.get("place")).toBe(brand ? "品牌店" : null);
+    const index = await page.locator("#openaa-tool-index").textContent();
+    expect(JSON.parse(index).find(t=>t.id===id).path).toBe(target.href);
+  }
+});

@@ -1,6 +1,6 @@
 ---
 import CategoryIcon from "./CategoryIcon.astro";
-import type { Tool } from "../../data/tools";
+import { toolHref, navTargets, type Tool } from "../../data/tools";
 interface Props {
   tool: Tool;
 }
@@ -9,7 +9,9 @@ const { tool } = Astro.props;
 
 <a
   class="tool-card"
-  href={tool.path}
+  href={toolHref(tool)}
+  data-tool-id={tool.id}
+  data-external={navTargets[tool.id] ? "true" : undefined}
   data-category={tool.category}
   data-search={`${tool.name} ${tool.description} ${tool.id}`.toLowerCase()}
   ><span class="tool-icon" aria-hidden="true"

@@ -23,7 +23,7 @@ test("homepage groups all tools in the requested order", async ({
       (extraCards[category] || 0),
   );
   const textCounts = order.map(
-    (category) => catalog.filter((tool) => tool.category === category).length,
+    (category) => catalog.filter((tool) => tool.category === category && !["nyc-attractions","brand-stores"].includes(tool.id)).length,
   );
   for (let i = 0; i < order.length; i++) {
     await expect(
@@ -31,7 +31,7 @@ test("homepage groups all tools in the requested order", async ({
     ).toHaveCount(counts[i]);
     await expect(
       page.locator(`[data-group=${order[i]}] [data-group-count]`),
-    ).toHaveText(textCounts[i] + " 个工具");
+    ).toHaveText(textCounts[i] + " 个工具" + (counts[i] > textCounts[i] ? ` · ${counts[i]-textCounts[i]} 个入口` : ""));
   }
   await expect(page.locator("#tool-groups .tool-card")).toHaveCount(
     catalog.length + extraTotal,
@@ -60,7 +60,7 @@ test("dmv group shows external quiz card first", async ({ page }) => {
   );
   await expect(card).toHaveCount(1);
   await expect(card).toHaveAttribute("href", /https:\/\/dmv\.openaa\.com\//);
-  await expect(card).toHaveAttribute("target", "_blank");
+  expect(await card.getAttribute("target")).toBeNull();
   await expect(card.locator("h3")).toHaveText("DMV 题库练习");
   const first = page.locator("[data-group=dmv] .tool-card").first();
   await expect(first).toHaveAttribute("data-external", "true");

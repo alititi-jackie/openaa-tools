@@ -27,12 +27,12 @@ test("all catalog cards have favorites and DMV favorites persist", async ({ page
   await expect(page.locator("#engage-fav")).toBeHidden();
 });
 
-test("external DMV quiz card star toggles and opens in new tab from favorites", async ({
+test("DMV quiz card star toggles and stays in current window from favorites", async ({
   page,
 }) => {
   await page.goto("/");
   const card = page.locator(
-    '#tool-groups .tool-card[data-external="true"]',
+    '#tool-groups [data-group=dmv] .tool-card[data-external="true"]',
   );
   await expect(card).toHaveCount(1);
   const star = card.locator(".fav-star-btn");
@@ -41,7 +41,7 @@ test("external DMV quiz card star toggles and opens in new tab from favorites", 
   await expect(star).toHaveAttribute("aria-pressed", "true");
   const favCard = page.locator('#engage-fav-grid .tool-card[href^="https://dmv.openaa.com/"]');
   await expect(favCard).toBeVisible();
-  await expect(favCard).toHaveAttribute("target", "_blank");
+  expect(await favCard.getAttribute("target")).toBeNull();
   await star.click();
   await expect(star).toHaveAttribute("aria-pressed", "false");
   await expect(favCard).toBeHidden();
