@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ToolCard from "../components/tools/ToolCard.astro";
-import { tools, categories, toolHref, localToolCount } from "../data/tools";
+import { tools, categories, toolHref, localToolCount, navTargets } from "../data/tools";
 import { homeEcoCards } from "../data/eco-links";
 const ecoCards = homeEcoCards();
 ---
@@ -36,12 +36,14 @@ const ecoCards = homeEcoCards();
             id: t.id,
             name: t.name,
             path: toolHref(t),
+            sameWindow: Boolean(navTargets[t.id]),
             description: t.description,
             icon: t.icon,
           }))
           .concat([
             {
               id: "dmv-quiz",
+              sameWindow: true,
               name: "DMV 题库练习",
               path: "https://dmv.openaa.com/?utm_source=tools.openaa.com&utm_medium=referral&utm_campaign=dmv-group-card",
               description: "美国各州 DMV 中文题库与模拟考试",
@@ -86,7 +88,7 @@ const ecoCards = homeEcoCards();
                   <span aria-hidden="true">{c.icon}</span> {c.name}
                 </h2>
                 <span class="group-count" data-group-count>
-                  {items.length} 项
+                  {items.filter(t => !navTargets[t.id]).length} 个工具{items.some(t => navTargets[t.id]) || c.id === "dmv" ? ` · ${items.filter(t => navTargets[t.id]).length + Number(c.id === "dmv")} 个入口` : ""}
                 </span>
               </div>
               <div class="tool-grid">
@@ -94,8 +96,6 @@ const ecoCards = homeEcoCards();
                   <a
                     class="tool-card"
                     href="https://dmv.openaa.com/?utm_source=tools.openaa.com&utm_medium=referral&utm_campaign=dmv-group-card"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     data-external="true"
                     data-category="dmv"
                     data-search="dmv 题库练习 美国各州 dmv 中文题库与模拟考试"
