@@ -1,6 +1,13 @@
 import catalog from "./tools.json";
 export type Tool = (typeof catalog)[number];
 export const tools: Tool[] = catalog;
+// Keep stable tool IDs and old routes while redirect retirement is verified.
+export const navTargets: Record<string, string> = {
+  'nyc-attractions': 'https://nav.openaa.com/category/nyc-address/?region='+encodeURIComponent('纽约州'),
+  'brand-stores': 'https://nav.openaa.com/category/nyc-address/?region='+encodeURIComponent('纽约州')+'&place='+encodeURIComponent('品牌店'),
+};
+export const toolHref = (tool: Tool) => navTargets[tool.id] ?? tool.path;
+export const localToolCount = tools.filter(t => !navTargets[t.id]).length;
 export const categories = [
   { id: "usa", name: "美国生活", icon: "🇺🇸" },
   { id: "life", name: "日常生活", icon: "🏠" },
