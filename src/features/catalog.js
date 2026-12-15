@@ -159,7 +159,7 @@ function render(update = true) {
     ).length;
     group.hidden = visibleCards === 0;
     group.querySelector("[data-group-count]").textContent =
-      visibleTools + " 个工具";
+      visibleTools + " 个工具" + (visibleCards > visibleTools ? ` · ${visibleCards-visibleTools} 个入口` : "");
   });
   // Order: selected category first while sectioned, otherwise the
   // original category order.
@@ -184,7 +184,7 @@ function render(update = true) {
   }
   if (!dividerShown) divider.hidden = true;
   document.getElementById("tool-count").textContent =
-    `显示 ${count} / ${toolTotal} 个工具`;
+    `显示 ${count} / ${toolTotal} 个工具` + (visible > count ? ` · ${visible-count} 个入口` : "");
   document.getElementById("empty-state").hidden = visible !== 0;
   filters.forEach((a) => {
     const active = a.dataset.filter === category;
