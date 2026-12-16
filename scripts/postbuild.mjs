@@ -51,6 +51,7 @@ for (const id of ["expense-record", "usd-rmb", "nyc-attractions", "life-ledger"]
     ...new Set([
       scope,
       scope + "manifest.json",
+      ...fs.readdirSync("dist/assets/family-links").map(name => "/assets/family-links/" + name),
       ...(id === "life-ledger" ? [scope + "guide/"] : []),
       "/assets/openaa-logo.png",
       "/logo.webp",
