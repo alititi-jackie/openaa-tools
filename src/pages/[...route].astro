@@ -1,9 +1,9 @@
 ---
-import { tools } from "../data/tools";
+import { tools, navTargets } from "../data/tools";
 import ToolLayout from "../layouts/ToolLayout.astro";
 export function getStaticPaths() {
   // The ledger has its own page, guide and installable offline experience.
-  return tools.filter((tool) => tool.id !== "life-ledger").map((tool) => ({
+  return tools.filter((tool) => tool.id !== "life-ledger" && !navTargets[tool.id]).map((tool) => ({
     params: { route: tool.path.replace(/^\//, "").replace(/\/$/, "") },
     props: { tool },
   }));

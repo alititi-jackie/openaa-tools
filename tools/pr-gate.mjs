@@ -26,7 +26,7 @@ const routes = [
   'tools/401k-calculator/401k-shi-shenme-xinshou-rumen/index.html',
   'usa/dmv/ny-dmv-6-points/index.html',
   'usa/life-ledger/index.html',
-  'usa/nyc-attractions/index.html',
+  'usa/usd-rmb/index.html',
   'about/index.html',
   'privacy/index.html',
 ];

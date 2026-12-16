@@ -14,7 +14,7 @@ const ecoCards = homeEcoCards();
   <div class="container catalog">
     <div class="page-heading">
       <h1>OpenAA 工具库</h1>
-      <p>专为美国华人做的免费在线工具：{localToolCount} 个本站工具及导航入口，打开就能用，无需注册。</p>
+      <p>专为美国华人做的免费在线工具：{localToolCount} 个本站工具，另有 {Object.keys(navTargets).length} 个纽约导航入口，打开就能用，无需注册。</p>
     </div>
     <section id="engage-recent" class="engage-section" hidden>
       <div class="recent-heading">
@@ -63,7 +63,7 @@ const ecoCards = homeEcoCards();
       <button type="button" id="clear-search">清除</button>
     </div>
     <p id="tool-count" class="catalog-count" role="status">
-      共 {localToolCount} 个本站工具 · 另有导航入口
+      共 {localToolCount} 个本站工具 · {Object.keys(navTargets).length} 个纽约导航入口
     </p>
     <div id="tool-groups">
       <div id="search-divider" class="search-divider" hidden>

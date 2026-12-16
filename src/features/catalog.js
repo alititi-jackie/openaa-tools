@@ -136,6 +136,7 @@ function render(update = true) {
   const sectioned = searching && category !== "all";
   let count = 0;
   let visible = 0;
+  let navEntries = 0;
   cards.forEach((card) => {
     const match =
       !searching || terms.every((term) => card._ns.includes(term));
@@ -145,6 +146,7 @@ function render(update = true) {
     if (!card.hidden) {
       visible++;
       if (!card.dataset.external) count++;
+      else if (card.dataset.toolId) navEntries++;
     }
   });
   cards.forEach((card) => {
@@ -183,8 +185,11 @@ function render(update = true) {
     }
   }
   if (!dividerShown) divider.hidden = true;
+  const promotions = visible - count - navEntries;
   document.getElementById("tool-count").textContent =
-    `显示 ${count} / ${toolTotal} 个工具` + (visible > count ? ` · ${visible-count} 个入口` : "");
+    `显示 ${count} / ${toolTotal} 个本站工具` +
+    (navEntries ? ` · ${navEntries} 个纽约导航入口` : "") +
+    (promotions ? ` · ${promotions} 个推荐入口` : "");
   document.getElementById("empty-state").hidden = visible !== 0;
   filters.forEach((a) => {
     const active = a.dataset.filter === category;
