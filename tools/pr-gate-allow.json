@@ -31,6 +31,10 @@
     "privacy/index.html": {
       "widths": "all",
       "reason": "openaa-ui 0.24.1 生成器接入：页首/页脚改 shell.mjs 输出、家族链接本窗口（Feng 2026-12-15 定），视觉差异为预期"
+    },
+    "usa/usd-rmb/index.html": {
+      "widths": "all",
+      "reason": "openaa-ui 0.24.1 生成器接入：页首/页脚改 shell.mjs 输出、家族链接本窗口（Feng 2026-12-15 定），视觉差异为预期"
     }
   }
 }
