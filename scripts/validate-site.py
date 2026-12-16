@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 import json,sys,xml.etree.ElementTree as ET
 ROOT=Path('dist').resolve(); errors=[]; catalog=json.loads(Path('src/data/tools.json').read_text())
+moved=json.loads(Path('src/data/nyc-migration.json').read_text())
 class Parser(HTMLParser):
  def __init__(self):
   super().__init__();self.ids=set();self.refs=[];self.h1=0;self.canon=[];self.description=False;self.title=False;self.in_head=False
@@ -37,7 +38,8 @@ for f in ROOT.rglob('*.html'):
  text=f.read_text();p=Parser();p.feed(text)
  if p.h1!=1:errors.append(f'{f.relative_to(ROOT)}: h1 count {p.h1}')
  if not p.title or not p.description:errors.append(f'{f}: missing metadata')
- if len(p.canon)!=1 or not p.canon[0].startswith('https://tools.openaa.com/'):errors.append(f'{f}: wrong canonical')
+ route='/' + f.relative_to(ROOT).as_posix().removesuffix('index.html')
+ if (p.canon != [moved[route]] if route in moved else len(p.canon)!=1 or not p.canon[0].startswith('https://tools.openaa.com/')):errors.append(f'{f}: wrong canonical')
  if 'toolku' in text.lower():errors.append(f'{f}: old brand')
  for ref in p.refs:
   t=target(ref,f)
@@ -46,7 +48,8 @@ for tool in catalog:
  if not target(tool['path'],ROOT/'index.html').is_file():errors.append('Missing tool '+tool['path'])
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('.//s:loc',ns)]
-assert len(urls)==len(catalog)+4+len(json.loads(Path("src/data/seo-guides.json").read_text()))+sum(len(json.loads(p.read_text())) for p in Path("src/data/tool-guides").glob("*.json")) and len(set(urls))==len(urls)
+assert len(urls)==len(catalog)+4+len(json.loads(Path("src/data/seo-guides.json").read_text()))+sum(len(json.loads(p.read_text())) for p in Path("src/data/tool-guides").glob("*.json")) -len(moved) and len(set(urls))==len(urls)
+assert not set(urls).intersection("https://tools.openaa.com"+p for p in moved)
 assert not any('404' in x for x in urls)
 assert 'https://tools.openaa.com/tools/' not in urls
 assert not (ROOT/'tools/index.html').exists(), 'Removed catalog must not be published'

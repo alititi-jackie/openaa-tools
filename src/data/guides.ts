@@ -4,7 +4,8 @@ const toolGuidesModules = import.meta.glob("./tool-guides/*.json", {
   eager: true,
   import: "default",
 }) as Record<string, Guide[]>;
-const toolGuidesData: Guide[] = Object.values(toolGuidesModules).flat();
+import migrated from "./nyc-migration.json";
+const toolGuidesData: Guide[] = Object.values(toolGuidesModules).flat().filter(g => !Object.hasOwn(migrated, `/tools/${g.toolIds[0]}/${g.slug}/`));
 export type Guide = {
   slug: string;
   title: string;

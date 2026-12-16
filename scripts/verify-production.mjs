@@ -4,12 +4,13 @@ import { chromium } from "@playwright/test";
 const origin = process.env.PRODUCTION_URL || "https://tools.openaa.com";
 const expected = process.env.GITHUB_SHA;
 const guides = JSON.parse(fs.readFileSync("src/data/seo-guides.json", "utf8"));
+const moved = JSON.parse(fs.readFileSync("src/data/nyc-migration.json", "utf8"));
 const toolGuides = fs
   .readdirSync("src/data/tool-guides")
   .filter((f) => f.endsWith(".json"))
   .flatMap((f) =>
     JSON.parse(fs.readFileSync(`src/data/tool-guides/${f}`, "utf8")),
-  );
+  ).filter(g => !moved[`/tools/${g.toolIds[0]}/${g.slug}/`]);
 const tools = JSON.parse(fs.readFileSync("src/data/tools.json", "utf8")).filter(
   (t) => t.category === "dmv",
 );
@@ -49,6 +50,15 @@ for (const path of urls) {
   assert.ok(html.includes(`href="${origin}${path}"`), `canonical ${path}`);
   assert.ok(sitemap.includes(origin + path), `sitemap ${path}`);
   assert.ok(!html.includes("Site Unavailable"), path);
+}
+for (const [oldPath, destination] of Object.entries(moved)) {
+  const response = await fetch(origin + oldPath, {redirect:"manual"});
+  if (response.status === 301) assert.equal(new URL(response.headers.get("location"), origin).href, destination);
+  else {
+    assert.equal(response.status,200,oldPath);
+    assert.ok((await response.text()).includes('rel="canonical" href="' + destination.replaceAll("&","&amp;") + '"'),oldPath);
+  }
+  assert.ok(!sitemap.includes("<loc>" + origin + oldPath + "</loc>"),oldPath);
 }
 const robots = await (await fetch(`${origin}/robots.txt`)).text();
 assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));

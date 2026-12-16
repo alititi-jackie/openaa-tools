@@ -11,18 +11,19 @@ for (const tool of tools.filter((t) => t.path.endsWith(".html"))) {
   }
 }
 const guides = JSON.parse(fs.readFileSync("src/data/seo-guides.json", "utf8"));
+const moved = JSON.parse(fs.readFileSync("src/data/nyc-migration.json", "utf8"));
 const toolGuides = fs
   .readdirSync("src/data/tool-guides")
   .filter((f) => f.endsWith(".json"))
   .flatMap((f) =>
     JSON.parse(fs.readFileSync(path.join("src/data/tool-guides", f), "utf8")),
-  );
+  ).filter(g => !moved[`/tools/${g.toolIds[0]}/${g.slug}/`]);
 const urls = [
   "/",
   "/privacy/",
   "/about/",
   "/usa/life-ledger/guide/",
-  ...tools.map((t) => t.path),
+  ...tools.filter(t => !moved[t.path]).map(t => t.path),
   ...guides.map((g) => `/usa/dmv/${g.slug}/`),
   ...toolGuides.map((g) => `/tools/${g.toolIds[0]}/${g.slug}/`),
 ];
@@ -44,7 +45,7 @@ fs.writeFileSync(
     "\n</urlset>\n",
 );
 // Per-tool scopes keep existing installed apps working. Precache each tool's actual bundles.
-for (const id of ["expense-record", "usd-rmb", "nyc-attractions", "life-ledger"]) {
+for (const id of ["expense-record", "usd-rmb", "life-ledger"]) {
   const scope = `/usa/${id}/`;
   const html = fs.readFileSync("dist" + scope + "index.html", "utf8");
   const assets = [
@@ -76,3 +77,12 @@ for (const id of ["expense-record", "usd-rmb", "nyc-attractions", "life-ledger"]
 console.log(
   `Built ${tools.length} tools; sitemap and scoped offline caches generated.`,
 );
+
+// GitHub Pages serves these as HTML compatibility pages (HTTP 200).
+for (const [oldPath, destination] of Object.entries(moved)) {
+  const href = destination.replaceAll('&','&amp;');
+  const dir = path.join('dist',oldPath);
+  fs.mkdirSync(dir,{recursive:true});
+  const title = destination.startsWith('https://go.') ? '攻略已迁至 OpenAA Go' : '地址导航已迁至 OpenAA Nav';
+  fs.writeFileSync(path.join(dir,'index.html'), `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="description" content="${title}"><link rel="canonical" href="${href}"><meta http-equiv="refresh" content="0;url=${href}"></head><body><h1>${title}</h1><a href="${href}">打开新页面</a></body></html>`);
+}
