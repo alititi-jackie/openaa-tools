@@ -98,22 +98,38 @@
 
   const listEl = $("hol-list");
   const nextEl = $("result");
-  let year = 2026;
+  const years = Object.keys(DATA).map(Number);
+  const currentYear = todayLocal().getFullYear();
+  let year = Math.max(years[0], Math.min(currentYear, years.at(-1)));
+  const tabs = document.querySelectorAll("[data-hol-year]");
+  const plans = document.querySelectorAll("[data-hol-plan-year]");
+  // 2028 年元旦的联邦补休日落在本表最后一个日历年内（OPM 2028 假日表）。
+  const nextYearBoundary = { cn: "2028年元旦", date: "2028-01-01", obs: "2027-12-31" };
+  const upcoming = [...Object.values(DATA).flat(), nextYearBoundary].sort(
+    (a, b) => (a.obs || a.date).localeCompare(b.obs || b.date),
+  );
 
   function render() {
     const today = todayLocal();
     const items = DATA[year];
-    let next = null;
+    const next = upcoming.find((h) => parseLocal(h.obs || h.date) >= today);
+
+    tabs.forEach((tab) => {
+      const active = Number(tab.dataset.holYear) === year;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    plans.forEach((plan) => {
+      plan.hidden = Number(plan.dataset.holPlanYear) !== year;
+    });
 
     listEl.innerHTML = items
       .map((h) => {
         const offDate = parseLocal(h.obs || h.date);
         const past = offDate < today;
-        const diffDays = Math.round((offDate - today) / 86400000);
-        if (!past && !next) next = { h, diffDays };
         const week = WEEKS[parseLocal(h.date).getDay()];
         const obsHtml = h.obs
-          ? `<span class="hol-obs">逢周${week}，顺延至 ${fmtMD(
+          ? `<span class="hol-obs">逢周${week}，${h.obs < h.date ? "提前至" : "顺延至"} ${fmtMD(
               h.obs,
             )}（周${WEEKS[parseLocal(h.obs).getDay()]}）放假</span>`
           : "";
@@ -129,27 +145,19 @@
       })
       .join("");
 
-    if (next) {
-      const label =
-        next.diffDays === 0
-          ? `就是今天 🎉`
-          : `还有 ${next.diffDays} 天`;
-      nextEl.textContent = `下一个联邦假日：${next.h.cn}（${fmtMD(
-        next.h.obs || next.h.date,
-      )}），${label}`;
-    } else {
-      nextEl.textContent = `${year} 年的联邦假日已过完，看看 ${year + 1} 年吧`;
-    }
+    const diffDays = next
+      ? Math.round((parseLocal(next.obs || next.date) - today) / 86400000)
+      : null;
+    const message = next
+      ? `下一个联邦假日：${next.cn}（${fmtMD(next.obs || next.date)}），${diffDays === 0 ? "就是今天 🎉" : `还有 ${diffDays} 天`}`
+      : "本页已收录的联邦假日已过完，请查看 OPM 最新假日表。";
+    // 切换浏览年份不改变实际倒计时，也不重复保存相同结果到最近记录。
+    if (nextEl.textContent !== message) nextEl.textContent = message;
   }
 
-  document.querySelectorAll("[data-hol-year]").forEach((tab) => {
+  tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       year = Number(tab.dataset.holYear);
-      document.querySelectorAll("[data-hol-year]").forEach((t) => {
-        const on = t === tab;
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-selected", on ? "true" : "false");
-      });
       render();
     });
   });
