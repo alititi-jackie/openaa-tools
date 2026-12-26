@@ -1,4 +1,5 @@
 ---
+import { renderPrivacyContent } from "../lib/openaa-ui/shell.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -7,20 +8,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="了解 OpenAA 工具库如何处理浏览器本地记录、第三方联网查询、数据备份与分享，以及数据删除、迁移和联系渠道。"
   ><article class="tool-shell tool-page policy">
     <h1>隐私政策</h1>
-    <h2>访问统计</h2><p>OpenAA 使用浏览器随机标识统计页面浏览量、来源网站、设备和大致地区，数据汇总至主站。统计不采集工具输入、计算结果或地址栏查询参数；清除浏览器本地数据会重置访客标识。</p>
-<p>OpenAA 工具库提供无需注册的中文在线工具。</p><h2>
-      本地数据
-    </h2><p>
-      记账和汇率记录保存在当前浏览器中，不会自动同步到其他设备。清理浏览器数据可能删除记录，请定期导出备份。不同域名的数据互不共享，从其他域名迁移时请先导出，再在本站导入。
-    </p><h2>联网查询</h2><p>
-      邮编和电话区号查询会把输入的查询号码发送给页面使用的第三方查询服务；点击地图、官方资料或其他外链后，将适用对应网站的隐私政策。请勿把敏感个人信息填入查询框。
-    </p><h2>分享与下载</h2><p>
-      记录只有在你主动使用导出或分享功能时才会生成文件或交给系统分享功能处理。公开分享前请检查内容。
-    </p><h2>访问与联系</h2><p>
-      托管服务可能处理提供网页所需的网络访问日志。有关 OpenAA 的更多说明，请阅读<a
-        href="https://openaa.com/privacy">主站隐私政策</a
-      >；如有问题，可通过<a href="https://go.openaa.com/feedback/?site=tools">联系与反馈</a
-      >联系我们。
-    </p>
+    <Fragment set:html={renderPrivacyContent('tools')} />
   </article></BaseLayout
 >
