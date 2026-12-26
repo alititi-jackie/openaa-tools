@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderAboutOpenAA } from "../lib/openaa-ui/shell.mjs";
 ---
 
 <BaseLayout
@@ -9,19 +10,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h1>关于本站</h1>
     <h2>本站是什么</h2>
     <p>
-      OpenAA 工具库是 OpenAA · 美国华人生活平台旗下的工具分站，收录面向在美华人的日常实用工具：汇率换算、邮编与电话区号查询、单位换算、日期计算、生活收支账本等。全部工具免费使用，无需注册。
+      OpenAA 工具库是 OpenAA · 美国华人生活平台旗下的工具分站，收录面向在美华人的日常实用工具，包括美国生活、工资工时、DMV 与证件、汽车出行、单位换算、日常计算、生活收支账本等。全部工具免费使用，无需注册。
     </p>
+    <h2>Tools 与 Box 的区别</h2>
+    <p>Tools 是面向美国华人的主要生活工具库，<a href="https://box.openaa.com/">Box 百宝箱</a>则补充文件、图片、PDF、文本及音视频等通用工具，两站互相补充。</p>
     <h2>数据与隐私</h2>
     <p>
-      多数工具直接在你的浏览器里运行，记账等记录只保存在本机浏览器，不会上传到服务器；少数联网查询工具会把查询内容发送给第三方查询服务。细节见<a href="/privacy/">隐私政策</a>。
+      多数工具直接在你的浏览器里运行，记账等记录只保存在本机浏览器，不会上传到服务器；少数联网查询工具会把查询内容发送给第三方查询服务。本站本地账本与 <a href="https://openaa.com/profile/ledger">OpenAA 主站云端账本</a>是独立服务，记录不会自动同步。细节见<a href="/privacy/">隐私政策</a>。
     </p>
-    <h2>关于 OpenAA</h2>
-    <p>
-      OpenAA 是面向美国华人的生活平台，主站 <a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">openaa.com</a> 提供招聘、房屋、二手买卖与本地服务；旗下还有 DMV 中文题库、EN 英语学习、Go 导航等分站，入口见页脚。
-    </p>
+    <Fragment set:html={renderAboutOpenAA()} />
     <h2>联系与反馈</h2>
     <p>
-      工具出错、算得不对，或者想要新工具，都可以通过<a href="https://go.openaa.com/feedback/?site=tools" target="_blank" rel="noopener noreferrer">联系与反馈</a>告诉我们。
+      工具出错、算得不对，或者想要新工具，都可以通过<a href="https://go.openaa.com/feedback/?site=tools">联系与反馈</a>告诉我们。
     </p>
   </article></BaseLayout
 >
